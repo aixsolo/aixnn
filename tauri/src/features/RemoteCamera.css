@@ -1,0 +1,4 @@
+.remote-camera { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.remote-camera button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.remote-camera-frame { display: block; width: 100%; max-width: 640px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 12px; background: var(--desktop-bg); }
+.remote-camera .connection-error { flex-basis: 100%; }

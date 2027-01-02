@@ -1,0 +1,113 @@
+/* 收拢主内容最大宽度并保持宽松呼吸感，贴合现代桌面卡片留白节奏。 */
+.home-layout.home-main { max-width: 820px; display: grid; gap: 16px; container-type: inline-size; }
+.home-primary { display: grid; gap: 16px; align-items: start; }
+@container (min-width: 680px) { .home-primary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* 适度留白与极简边框提升卡片整洁度，并在小窗口下保持紧凑。 */
+.home-main > .card { margin: 0; padding: 20px 22px; box-shadow: var(--surface-shadow); }
+.home-main .card-head { margin-bottom: 12px; gap: 12px; }
+.home-main .card-head h2 { margin: 0; font-size: 14px; }
+/* 首页卡片标题与字段提示的图标点缀容器，明暗主题均使用柔底胶囊衬托图标。 */
+.home-card-title { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--weight-heading); color: var(--ink); }
+.home-section-icon { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--radius-xs); }
+.home-section-icon.is-blue { background: color-mix(in srgb, var(--signal) 12%, var(--panel)); color: var(--signal); }
+.home-section-icon.is-cyan { background: color-mix(in srgb, var(--brand-coral) 14%, var(--panel)); color: #0284c7; }
+:root[data-theme="dark"] .home-section-icon.is-cyan { color: #38bdf8; }
+.home-overline-with-icon { display: inline-flex; align-items: center; gap: 5px; }
+.home-overline-with-icon svg { color: var(--signal); opacity: .85; }
+.home-label-title { display: inline-flex; align-items: center; gap: 5px; }
+.home-label-title svg { color: var(--signal); opacity: .8; }
+/* 右上角接收状态与开关同一行排列，保持紧凑且不随长设备号折行挤压。 */
+.home-receive-control { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.home-receive-status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--canvas); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.home-receive-status.success-text { background: var(--palette-2); color: var(--palette-19); border-color: color-mix(in srgb, var(--safe) 32%, transparent); }
+.home-receive-status.warning-text { background: var(--palette-8); color: var(--palette-23); border-color: var(--line); }
+.home-receive-status .dot { width: 7px; height: 7px; }
+.home-receive-status .dot.success { box-shadow: 0 0 0 2px color-mix(in srgb, var(--safe) 22%, transparent); }
+.home-receive-control .switch:disabled { opacity: .5; cursor: not-allowed; }
+.home-main .device-id { gap: 12px; }
+.home-main .device-id > span { min-width: 0; overflow-wrap: anywhere; }
+.home-main .device-id > button { width: 44px; height: 44px; display: grid; place-items: center; }
+.home-device-hint { margin: 8px 0 0; }
+.home-main .home-connect-form { display: grid; gap: 12px; }
+.home-main .home-connect-form input { margin: 0; min-width: 0; }
+.home-main .home-connect-form .primary, .home-main .home-connect-form .outline { min-height: 42px; }
+/* 临时密码与“更多连接方式”统一放在卡片底部操作区，使用柔和中性底色与胶囊按钮适配亮暗主题。 */
+.home-password { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.home-password .overline { margin-bottom: 0; }
+/* 为临时密码框与禁用的次按钮保留可见边线，避免轮廓融于卡片底色。 */
+.home-password-display { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--palette-8); }
+.home-password-value { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; letter-spacing: .04em; color: var(--ink); }
+.home-password-note { margin: 0; color: var(--palette-23); font-size: 12px; line-height: 1.5; }
+.home-device-actions { display: flex; align-items: stretch; gap: 8px; }
+/* 使设备操作区的主/次胶囊按钮共享等宽排版与对齐高度，避免登录主按钮与次按钮尺寸失衡。 */
+.home-device-actions > :is(.primary, .outline) { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 6px 12px; gap: 6px; font-size: 12px; line-height: 1.25; text-align: center; }
+.home-device-actions > :is(.primary, .outline) > svg { flex: none; }
+.home-device-actions > .outline:disabled { opacity: .5; cursor: not-allowed; }
+.home-device-actions > .outline:disabled:hover { border-color: var(--palette-17); color: var(--ink); background: var(--palette-10); }
+.home-connect-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.home-connect-buttons > button { min-width: 0; }
+/* 首页快速连接按钮的 FTP（暖金文件夹）、SSH（紫罗兰终端）与投屏（青碧）图标分别着色，强化工具一眼区分度。 */
+.home-connect-buttons > button[data-tool="files"]:not(:disabled) svg { color: #d97706; }
+.home-connect-buttons > button[data-tool="terminal"]:not(:disabled) svg { color: #7c3aed; }
+.home-connect-buttons > button[data-tool="mirror"]:not(:disabled) svg { color: #0d9488; }
+:root[data-theme="dark"] .home-connect-buttons > button[data-tool="files"]:not(:disabled) svg { color: #fbbf24; }
+:root[data-theme="dark"] .home-connect-buttons > button[data-tool="terminal"]:not(:disabled) svg { color: #a78bfa; }
+:root[data-theme="dark"] .home-connect-buttons > button[data-tool="mirror"]:not(:disabled) svg { color: #2dd4bf; }
+.home-main .device-id > span { font-size: 22px; line-height: 1.25; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.home-secondary { margin: 0; }
+.home-options-dialog .device-access-settings { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.home-options-dialog .device-access-settings > .section-heading { display: none; }
+.home-options-dialog .device-access-settings > .policy-line { margin-top: 0; padding-top: 0; border-top: 0; }
+.home-options-dialog .access-setting form { max-width: none; flex: 1; }
+.home-options-dialog .access-setting input { flex: 1; width: auto; min-width: 0; }
+.home-options-dialog .access-setting button { min-height: 44px; flex: none; }
+.home-device-group { margin-top: 16px; }
+.home-device-group:first-child { margin-top: 0; }
+.home-device-group h3 { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.home-group-title { display: inline-flex; align-items: center; gap: 7px; }
+.home-group-icon { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: var(--radius-xs); }
+.home-group-icon.is-blue { background: color-mix(in srgb, var(--signal) 12%, var(--panel)); color: var(--signal); }
+.home-group-icon.is-teal { background: color-mix(in srgb, #0d9488 12%, var(--panel)); color: #0d9488; }
+:root[data-theme="dark"] .home-group-icon.is-teal { color: #2dd4bf; }
+.home-main .nearby-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nearby-dialog .nearby-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nearby-toolbar p { margin: 0; color: var(--palette-23); font-size: 12px; line-height: 1.5; }
+.nearby-toolbar .text-button { min-height: 44px; gap: 6px; white-space: nowrap; }
+.nearby-status { padding-block: 8px 12px; color: var(--palette-23); font-size: 12px; line-height: 1.6; }
+.nearby-device-list { display: grid; }
+.nearby-device-row { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--line); }
+.nearby-device-row > .nearby-device { flex: 1; border-top: 0; }
+.nearby-remark-button { flex: none; width: 32px; height: 32px; color: var(--palette-23); }
+.nearby-remark-button:hover { color: var(--ink); }
+/* 修复此前 `.nearby-device > span` 覆盖 `.nearby-device-icon` 导致图标被拉伸、与设备名间隔过大的问题；收紧间距至 8px，贴合设备列表紧凑排布。 */
+.nearby-device { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 52px; padding: 8px 8px; border: 0; border-top: 1px solid var(--line); border-radius: var(--radius-sm); background: transparent; color: var(--ink); text-align: start; cursor: pointer; transition: background-color 140ms ease; }
+.nearby-device:hover { background: var(--hover-bg); }
+.nearby-device > svg { flex: none; color: var(--palette-23); }
+/* 首页最近连接与局域网设备行使用紧凑平台着色图标（Windows/macOS 科技蓝、Linux 橙、Android 绿、iOS 靛蓝）。 */
+.nearby-device-icon { flex: 0 0 26px; width: 26px; height: 26px; display: grid; place-items: center; color: var(--ink); }
+.nearby-device-icon[data-os="windows"] { color: #1166e3; }
+.nearby-device-icon[data-os="macos"] { color: #1166e3; }
+.nearby-device-icon[data-os="linux"] { color: #d97706; }
+.nearby-device-icon[data-os="android"] { color: #16a34a; }
+.nearby-device-icon[data-os="ios"] { color: #4f46e5; }
+:root[data-theme="dark"] .nearby-device-icon[data-os="windows"] { color: #38bdf8; }
+:root[data-theme="dark"] .nearby-device-icon[data-os="macos"] { color: #60a5fa; }
+:root[data-theme="dark"] .nearby-device-icon[data-os="linux"] { color: #fbbf24; }
+:root[data-theme="dark"] .nearby-device-icon[data-os="android"] { color: #4ade80; }
+:root[data-theme="dark"] .nearby-device-icon[data-os="ios"] { color: #818cf8; }
+.nearby-device-copy, .nearby-device > span:not(.nearby-device-icon) { flex: 1 1 auto; min-width: 0; }
+.nearby-device strong, .nearby-device small { display: block; overflow-wrap: anywhere; }
+.nearby-device strong { font-size: 13.5px; font-weight: 500; line-height: 1.4; letter-spacing: -0.005em; color: var(--ink); }
+.nearby-device small { margin-top: 2px; font-size: 11.5px; color: var(--palette-23); font-variant-numeric: tabular-nums; }
+@media (max-width: 380px) {
+  .home-main > .card { padding: 14px; }
+  .home-receive-control { gap: 6px; }
+  .home-receive-status { font-size: 11px; }
+  .home-device-actions { flex-wrap: wrap; }
+  .home-connect-buttons { grid-template-columns: minmax(0, 1fr); }
+  .nearby-dialog .nearby-toolbar { align-items: flex-start; }
+}
+
+.home-keychain { display: grid; align-content: center; justify-items: start; gap: 16px; min-height: 120px; }
+.home-keychain .hint { margin: 0; line-height: 1.6; }
+.home-keychain button { display: inline-flex; align-items: center; gap: 6px; }

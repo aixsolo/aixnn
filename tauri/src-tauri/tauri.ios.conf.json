@@ -1,0 +1,14 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "aixnn",
+        "visible": true
+      }
+    ]
+  },
+  "bundle": {
+    "targets": "all"
+  }
+}

@@ -1,0 +1,33 @@
+.remote-usb { display: grid; gap: 12px; min-width: 0; }
+.remote-usb p, .remote-usb h3 { margin: 0; }
+/* Compact 32px action buttons matching desktop UI density while keeping badge switches 28px. */
+.remote-usb button:not(.mapping-status-badge):not(.switch):not(.mapping-icon-btn) { min-height: 32px; font-weight: 500; }
+.remote-usb-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.remote-usb-confirm { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.remote-usb code { overflow-wrap: anywhere; }
+.usb-setup-status { display: grid; justify-items: start; gap: 10px; }
+.usb-device-list { display: grid; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.usb-device-list legend { margin-bottom: 8px; font-weight: 600; }
+.usb-share-devices, .usb-device-list { max-height: 240px; overflow-y: auto; }
+.usb-share-devices { display: grid; gap: 4px; }
+.usb-device-option { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.usb-device-option:has(input:checked) { background: var(--canvas); border-color: var(--signal); }
+.usb-device-option:has(input:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; }
+.usb-device-option span { display: grid; gap: 2px; min-width: 0; }
+.usb-device-option strong { font-size: 13px; overflow-wrap: anywhere; }
+.usb-device-option small { color: var(--palette-23); overflow-wrap: anywhere; }
+.usb-device-offline strong { color: var(--palette-23); }
+.usb-details { min-width: 0; font-size: 12px; }
+.usb-details summary { padding-block: 4px; cursor: pointer; color: var(--palette-23); }
+.usb-details p { margin-top: 8px; overflow-wrap: anywhere; }
+.usb-sharing-heading { justify-content: space-between; }
+.usb-sharing-entry { display: flex; align-items: center; gap: 10px; min-width: 0; padding-block: 8px; }
+.usb-sharing-entry > span { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.usb-sharing-entry small { color: var(--palette-23); }
+.usb-sharing-entry button { flex-shrink: 0; }
+
+.remote-usb input[type="checkbox"], .remote-usb input[type="radio"] { width: 16px; height: 16px; flex: 0 0 auto; padding: 0; accent-color: var(--signal); }
+.usb-details .hint { display: block; }
+/* 语义化主题变量兼容暗/亮色模式，标记 Windows 下尚未执行 usbipd bind 的设备。 */
+.usb-bind-pill { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--canvas); color: var(--muted); font-size: 10.5px; font-weight: 500; line-height: 1.4; vertical-align: middle; }
+.usb-host-hint { margin-top: 2px; font-size: 11.5px; line-height: 1.45; }

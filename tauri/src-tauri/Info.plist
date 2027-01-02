@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>NSCameraUsageDescription</key><string>在你允许本次连接使用摄像头后，将摄像头画面传送给连接的设备。</string>
+  <key>NSMicrophoneUsageDescription</key><string>在你允许本次连接使用麦克风后，将麦克风声音传送给连接的设备。</string>
+  <key>NSAppleEventsUsageDescription</key><string>允许 AixNN 通过“系统事件”执行你或已获远程控制权限的连接方请求的重启、关机等系统操作。</string>
+</dict></plist>

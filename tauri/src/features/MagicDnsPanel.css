@@ -1,0 +1,250 @@
+/* MagicDNS management workspace & Drawer styles bound to semantic dark/light theme tokens. */
+.magicdns-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.magicdns-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.magicdns-filters {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.magicdns-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.magicdns-toolbar-actions button,
+.magicdns-compact-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.magicdns-btn-sm {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.magicdns-select,
+.magicdns-input {
+  min-height: 34px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--palette-8);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.magicdns-select:focus-visible,
+.magicdns-input:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -1px;
+}
+
+.magicdns-reference-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--surface-shadow);
+}
+
+.magicdns-reference-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.magicdns-reference-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.magicdns-reference-copy small {
+  font-size: 11.5px;
+  color: var(--palette-23);
+  line-height: 1.45;
+}
+
+.magicdns-reference-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.magicdns-reference-cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--palette-8);
+}
+
+.magicdns-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.magicdns-gateway-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--palette-8);
+  color: var(--palette-22);
+  font-family: ui-monospace, monospace;
+  font-size: 10.5px;
+}
+
+.magicdns-reference-cmd code {
+  font-size: 11.5px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.magicdns-token-list {
+  display: grid;
+  gap: 10px;
+}
+
+.magicdns-token-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--surface-shadow);
+}
+
+.magicdns-token-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.magicdns-token-identity {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.magicdns-token-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.magicdns-token-title strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.magicdns-token-title code {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--palette-8);
+  color: var(--palette-23);
+}
+
+.magicdns-device-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--palette-23);
+}
+
+.magicdns-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--palette-18);
+  display: inline-block;
+}
+
+.magicdns-online-dot.is-online {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+
+.magicdns-token-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.magicdns-toast-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--palette-16);
+  background: var(--palette-3);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.magicdns-toast-banner.error {
+  border-color: var(--danger-line);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+@media (max-width: 760px) {
+  .magicdns-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .magicdns-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

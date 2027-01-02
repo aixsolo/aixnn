@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /aixadmin
+Disallow: /dashboard
+Disallow: /api/
+Disallow: /cli-auth
+Disallow: /password-reset
+Disallow: /verify
+Disallow: /webssh
+Disallow: /ops
+
+Sitemap: https://aixnn.com/sitemap.xml

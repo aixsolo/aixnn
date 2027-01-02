@@ -1,0 +1,15 @@
+.linux-video-notice {
+  box-sizing: border-box; flex: none; min-width: 0; overflow: auto; max-height: 38vh;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); padding: 8px 12px; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.linux-video-host {
+  position: fixed; z-index: 1100; bottom: 16px; right: 16px; width: min(410px, calc(100vw - 32px));
+  box-shadow: var(--floating-shadow);
+}
+.linux-video-summary, .linux-video-command { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.linux-video-summary button { margin-left: auto; }
+.linux-video-notice summary { cursor: pointer; color: var(--signal); }
+.linux-video-notice details p { margin: 5px 0; }
+.linux-video-command code { user-select: text; -webkit-user-select: text; white-space: pre-wrap; }
+.linux-video-notice .text-button { font-size: 12px; min-height: 24px; }

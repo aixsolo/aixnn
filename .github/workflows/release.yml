@@ -1,0 +1,378 @@
+name: Publish AixNN
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      linux_packages:
+        description: 'Build and smoke-test Linux artifacts for a manually assembled release'
+        type: boolean
+        default: false
+      macos_tag:
+        description: 'Existing release tag to supplement from main (blank for normal tag builds)'
+        type: string
+      architecture:
+        description: 'macOS installer to add when supplementing a release'
+        type: choice
+        options: [arm64, x64]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.macos_tag || github.ref_name }}-${{ inputs.macos_tag && inputs.architecture || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  linux-packages:
+    if: github.event_name == 'workflow_dispatch' && inputs.linux_packages && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [desktop, x86_64, aarch64]
+    container: rust:1.95-bookworm
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '4'
+      DEBIAN_FRONTEND: noninteractive
+      TARGET: ${{ matrix.target }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: matrix.target == 'desktop'
+        with:
+          node-version: 22
+      - name: Build command line tools and relay
+        if: matrix.target != 'desktop'
+        run: |
+          set -euo pipefail
+          triple="$TARGET-unknown-linux-gnu"
+          if [ "$TARGET" = aarch64 ]; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+            rustup target add "$triple"
+            export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
+            export CC_aarch64_unknown_linux_gnu=aarch64-linux-gnu-gcc
+          fi
+          cargo build --release --locked --target "$triple" --manifest-path headless-node/Cargo.toml --features cli --bin aixnn-cli
+          cargo build --release --locked --target "$triple" --manifest-path relay/Cargo.toml --bin aixnn-opaque-relay
+          mkdir release
+          cp "headless-node/target/$triple/release/aixnn-cli" "release/aixnn-cli-linux-$TARGET"
+          cp "relay/target/$triple/release/aixnn-opaque-relay" "release/aixnn-opaque-relay-linux-$TARGET"
+          if [ "$TARGET" = x86_64 ]; then
+            release/aixnn-cli-linux-x86_64 --check-login-origin https://aixnn.com
+          fi
+      - name: Build and verify the Debian installer
+        if: matrix.target == 'desktop'
+        env:
+          CARGO_PROFILE_RELEASE_LTO: thin
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+        run: |
+          set -euo pipefail
+          apt-get update -qq
+          apt-get install -y --no-install-recommends file libdbus-1-dev libgtk-3-dev libasound2-dev \
+            libayatana-appindicator3-dev libssl-dev librsvg2-dev libwebkit2gtk-4.1-dev \
+            libx11-dev libxdo-dev libxinerama-dev libxtst-dev pkg-config \
+            xvfb xauth dbus-x11 gnome-keyring x11-utils python3
+          cd tauri
+          npm ci --no-audit --no-fund
+          version=$(node -p 'require("./package.json").version')
+          sed -i 's/^crate-type = \["staticlib", "cdylib", "rlib"\]$/crate-type = ["rlib"]/' src-tauri/Cargo.toml
+          echo '{"bundle":{"createUpdaterArtifacts":false}}' > github-build.json
+          export AIXNN_LINUX_BUNDLE_BINARY="$PWD/src-tauri/target/release/aixnn"
+          npm run tauri:build -- --ci --bundles deb --config github-build.json -- --locked
+          deb="$PWD/src-tauri/target/release/bundle/deb/aixnn_${version}_amd64.deb"
+          test "$(dpkg-deb -f "$deb" Package)" = aixnn
+          test "$(dpkg-deb -f "$deb" Version)" = "$version"
+          test "$(dpkg-deb -f "$deb" Architecture)" = amd64
+          apt-get install -y --no-install-recommends "$deb"
+          cmp /usr/bin/aixnn /usr/libexec/aixnn-usb-helper
+          test "$(stat -c %u:%g:%a /usr/libexec/aixnn-usb-helper)" = 0:0:755
+          test "$(stat -c %u:%g:%a /usr/share/polkit-1/actions/com.aixnn.usb.policy)" = 0:0:644
+          ldd /usr/bin/aixnn | tee /tmp/libs
+          if grep -q "not found" /tmp/libs; then exit 1; fi
+          /usr/bin/aixnn --check-login-origin https://aixnn.com
+          useradd -m smoke
+          install -d -m 700 -o smoke -g smoke /tmp/smoke-runtime
+          cd /tmp
+          runuser -u smoke -- env HOME=/home/smoke XDG_RUNTIME_DIR=/tmp/smoke-runtime \
+            WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 \
+            xvfb-run -a dbus-run-session -- bash -eu <<'SMOKE'
+          eval "$(printf '%s\n' disposable | gnome-keyring-daemon --unlock --components=secrets)"
+          dbus-send --session --dest=org.freedesktop.secrets --print-reply /org/freedesktop/secrets org.freedesktop.DBus.Peer.Ping >/dev/null
+          for round in 1 2; do
+            /usr/bin/aixnn >"$HOME/run-$round.log" 2>&1 &
+            pid=$!
+            sleep 12
+            kill -0 "$pid"
+            xwininfo -root -tree >"$HOME/windows"
+            grep -i aixnn "$HOME/windows" | grep -E '[0-9]{3,}x[0-9]{3,}[+-]'
+            python3 -c 'import json,pathlib; p,=pathlib.Path.home().rglob("local-policy-state.json");print(json.loads(p.read_text())["payload"]["device"]["id"])' >"$HOME/id-$round"
+            kill "$pid"
+            wait "$pid" || true
+          done
+          test -s "$HOME/id-1"
+          cmp "$HOME/id-1" "$HOME/id-2"
+          SMOKE
+          cd -
+          mkdir ../release
+          cp "$deb" ../release/
+      - name: Record checksums and source revision
+        run: |
+          cd release
+          sha256sum -- * > SHA256SUMS
+          echo "$GITHUB_SHA" > SOURCE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: linux-${{ matrix.target }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 3
+
+  version:
+    if: github.event_name != 'workflow_dispatch' || !inputs.linux_packages
+    outputs:
+      tag: ${{ steps.target.outputs.tag }}
+      sha: ${{ steps.target.outputs.sha }}
+      matrix: ${{ steps.target.outputs.matrix }}
+      published: ${{ steps.target.outputs.published }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Resolve release tag and build targets
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAC_TAG: ${{ inputs.macos_tag }}
+          ARCH: ${{ inputs.architecture }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$MAC_TAG" ]]; then
+            [[ "$GITHUB_REF" == refs/heads/main ]]
+            tag="$MAC_TAG"
+          else
+            [[ "$GITHUB_REF" == refs/tags/* ]]
+            tag="$GITHUB_REF_NAME"
+          fi
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$tag" --jq .sha)
+          if [[ -n "$MAC_TAG" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq 'select(.draft == false and .immutable != true) | .tag_name' | grep -Fx "$tag"
+          else
+            [[ "$sha" == "$GITHUB_SHA" ]]
+            # Publishing a manually assembled release also creates its tag.
+            # Avoid building and publishing a second set of installers.
+            published=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+              jq -r --arg tag "$tag" 'any(.[]; .tag_name == $tag and .draft == false)')
+            echo "published=$published" >> "$GITHUB_OUTPUT"
+          fi
+          printf 'sha=%s\ntag=%s\n' "$sha" "$tag" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          targets = [
+              ("macos-15", "macos-arm64", "dmg"),
+              ("macos-15-intel", "macos-x64", "dmg"),
+              ("windows-2022", "windows-x64", "nsis"),
+              ("ubuntu-24.04", "linux-x64", "deb"),
+              ("ubuntu-24.04", "cli-linux-x64", "cli"),
+          ]
+          if os.environ["MAC_TAG"]:
+              targets = [t for t in targets if t[1] == "macos-" + os.environ["ARCH"]]
+              assert len(targets) == 1
+          print("matrix=" + json.dumps({"include": [
+              dict(runner=r, platform=p, bundle=b) for r,p,b in targets
+          ]}))
+          PY
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.target.outputs.sha }}
+          persist-credentials: false
+      - name: Require a matching release tag
+        env:
+          RELEASE_TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, tomllib
+          tag = "refs/tags/" + os.environ["RELEASE_TAG"]
+          if not re.fullmatch(r"refs/tags/v[0-9]+\.[0-9]+\.[0-9]+", tag):
+              raise SystemExit("Select a vX.Y.Z tag")
+          version = tag.removeprefix("refs/tags/v")
+          for path in ["tauri/package.json", "tauri/src-tauri/tauri.conf.json", "site/package.json"]:
+              if json.loads(pathlib.Path(path).read_text())["version"] != version:
+                  raise SystemExit("Version mismatch in " + path)
+          android = json.loads(pathlib.Path("tauri/src-tauri/tauri.android.conf.json").read_text())
+          major, minor, patch = map(int, version.split("."))
+          if android["bundle"]["android"]["versionCode"] != major * 1_000_000 + minor * 1_000 + patch:
+              raise SystemExit("Android versionCode does not match the release tag")
+          if tomllib.loads(pathlib.Path("clients/local-agent/pyproject.toml").read_text())["project"]["version"] != version:
+              raise SystemExit("Version mismatch in clients/local-agent")
+          for folder in ["backend", "relay", "tauri/src-tauri", "headless-node"]:
+              if tomllib.loads((pathlib.Path(folder)/"Cargo.toml").read_text())["package"]["version"] != version:
+                  raise SystemExit("Version mismatch in " + folder)
+          PY
+
+      - name: Check official sign-in routes without credentials
+        run: |
+          check_route() {
+            local code
+            code=$(curl --silent --show-error --max-time 20 --retry 3 --retry-all-errors \
+              --dump-header "$RUNNER_TEMP/aixnn-headers" --output /dev/null \
+              --write-out '%{http_code}' "https://aixnn.com/$1")
+            echo "$1 -> $code"
+            test "$code" = "$2"
+            if [[ "$2" == 405 ]]; then
+              grep -Eiq '^allow:.*POST' "$RUNNER_TEMP/aixnn-headers"
+            fi
+          }
+          check_route cli-auth/ 200
+          check_route v1/auth/me 401
+          for endpoint in auth/login auth/email-code auth/email-code/confirm auth/mfa/challenge/verify oauth/device/code oauth/token; do
+            check_route "v1/$endpoint" 405
+          done
+
+  package:
+    needs: version
+    if: needs.version.outputs.published != 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.version.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      RELEASE_TAG: ${{ needs.version.outputs.tag }}
+      CARGO_INCREMENTAL: '0'
+      BUNDLE: ${{ matrix.bundle }}
+      PLATFORM: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: matrix.bundle != 'cli'
+        with:
+          node-version: 22
+      - run: rustup update stable --no-self-update && rustup default stable
+      - if: matrix.bundle == 'deb'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential dpkg-dev file curl libdbus-1-dev libgtk-3-dev libasound2-dev \
+            libayatana-appindicator3-dev libssl-dev librsvg2-dev libwebkit2gtk-4.1-dev \
+            libx11-dev libxdo-dev libxinerama-dev libxtst-dev pkg-config
+      - name: Package desktop installer
+        if: matrix.bundle != 'cli'
+        working-directory: tauri
+        run: |
+          npm ci
+          echo '{"bundle":{"createUpdaterArtifacts":false}}' > github-build.json
+          bundles="$BUNDLE"
+          if [[ "$BUNDLE" == dmg ]]; then bundles=app,dmg; fi
+          npm run tauri:build -- --ci --bundles "$bundles" --config github-build.json
+          shopt -s nullglob
+          case "$BUNDLE" in
+            dmg) files=(src-tauri/target/release/bundle/dmg/*.dmg) ;;
+            nsis) files=(src-tauri/target/release/bundle/nsis/*.exe) ;;
+            deb) files=(src-tauri/target/release/bundle/deb/*.deb) ;;
+          esac
+          test "${#files[@]}" -eq 1
+          mkdir ../release
+          cp "${files[0]}" "../release/AixNN-$RELEASE_TAG-$PLATFORM.${files[0]##*.}"
+      - name: Package headless CLI
+        if: matrix.bundle == 'cli'
+        run: |
+          cargo test --manifest-path headless-node/Cargo.toml --locked --features cli --lib cli::api::tests::
+          cargo build --manifest-path headless-node/Cargo.toml --locked --release --features cli --bin aixnn-cli
+          mkdir release
+          tar -czf "release/AixNN-$RELEASE_TAG-$PLATFORM.tar.gz" LICENSE -C headless-node/target/release aixnn-cli
+      - name: Check official login origin in the built client
+        timeout-minutes: 2
+        run: |
+          unset AIXNN_CONTROL_PLANE
+          case "$BUNDLE" in
+            cli) client=headless-node/target/release/aixnn-cli ;;
+            nsis) client=tauri/src-tauri/target/release/aixnn.exe ;;
+            dmg) client=tauri/src-tauri/target/release/bundle/macos/AixNN.app/Contents/MacOS/aixnn ;;
+            deb)
+              dpkg-deb -x release/*.deb "$RUNNER_TEMP/aixnn-deb"
+              client="$RUNNER_TEMP/aixnn-deb/usr/bin/aixnn" ;;
+          esac
+          "$client" --check-login-origin https://aixnn.com
+          if "$client" --check-login-origin https://wrong.invalid; then
+            echo "Client did not reject a mismatched login origin" >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aixnn-${{ matrix.platform }}
+          path: release/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [version, package]
+    concurrency: publish-${{ needs.version.outputs.tag }}
+    env:
+      RELEASE_TAG: ${{ needs.version.outputs.tag }}
+      RELEASE_SHA: ${{ needs.version.outputs.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: aixnn-*
+          path: release
+          merge-multiple: true
+      - name: Verify tag still points to the tested commit
+        run: test "$(gh api "repos/$GH_REPO/commits/refs/tags/$RELEASE_TAG" --jq .sha)" = "$RELEASE_SHA"
+      - name: Add a verified macOS installer to an existing release
+        if: inputs.macos_tag != ''
+        working-directory: release
+        env:
+          ARCH: ${{ inputs.architecture }}
+        run: |
+          set -euo pipefail
+          file="AixNN-$RELEASE_TAG-macos-$ARCH.dmg"
+          test -s "$file"
+          gh release download "$RELEASE_TAG" -p SHA256SUMS
+          digest=$(sha256sum "$file" | cut -d' ' -f1)
+          remote_digest() {
+            gh api "repos/$GH_REPO/releases/tags/$RELEASE_TAG" |
+              jq -r --arg name "$file" '.assets[] | select(.name == $name) | .digest'
+          }
+          if [[ -z "$(remote_digest)" ]]; then
+            gh release upload "$RELEASE_TAG" "$file"
+          fi
+          test "$(remote_digest)" = "sha256:$digest"
+          if ! grep -Fxq "$digest  $file" SHA256SUMS; then
+            sha256sum "$file" >> SHA256SUMS
+            gh release upload "$RELEASE_TAG" SHA256SUMS --clobber
+          fi
+          if grep -q 'macos-arm64.dmg$' SHA256SUMS && grep -q 'macos-x64.dmg$' SHA256SUMS; then
+            gh release view "$RELEASE_TAG" --json body --jq .body |
+              sed 's/^macOS installers will be added here as their builds pass verification[.]$/macOS installers are available for Apple Silicon (arm64) and Intel (x64)./' > notes.md
+            gh release edit "$RELEASE_TAG" --notes-file notes.md
+          fi
+      - name: Verify all assets and publish
+        if: inputs.macos_tag == ''
+        working-directory: release
+        run: |
+          for suffix in macos-arm64.dmg macos-x64.dmg windows-x64.exe linux-x64.deb cli-linux-x64.tar.gz; do
+            test -s "AixNN-$RELEASE_TAG-$suffix"
+          done
+          sha256sum AixNN-* > SHA256SUMS
+          gh release create "$RELEASE_TAG" --verify-tag --title "AixNN $RELEASE_TAG" \
+            --notes "Manual installers and Linux CLI. Verify downloads with SHA256SUMS. These builds are not publisher-signed or notarized. Source and license are available at this tag." \
+            AixNN-* SHA256SUMS

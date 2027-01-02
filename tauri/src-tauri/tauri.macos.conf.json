@@ -1,0 +1,19 @@
+{
+  "build": {
+    "beforeDevCommand": "python3 ../packaging/prepare-macos-libusb.py && npm run dev",
+    "beforeBuildCommand": "python3 ../packaging/prepare-macos-libusb.py && npm run build",
+    "beforeBundleCommand": "python3 ../packaging/prepare-macos-libusb.py"
+  },
+  "bundle": {
+    "macOS": {
+      "minimumSystemVersion": "10.15",
+      "frameworks": ["target/native-macos/libusb-1.0.dylib"]
+    },
+    "resources": {
+      "target/native-macos/resources/COPYING": "third-party/libusb/COPYING",
+      "target/native-macos/resources/libusb-1.0.30.tar.bz2": "third-party/libusb/libusb-1.0.30.tar.bz2",
+      "target/native-macos/resources/prepare-macos-libusb.py": "third-party/libusb/prepare-macos-libusb.py",
+      "target/native-macos/resources/manifest.json": "third-party/libusb/manifest.json"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+/* 驱动与虚拟设备紧凑卡片布局：缩小行高与按钮尺寸，避免在模态框或设置标签页内过度撑高。 */
+.system-devices { display: grid; gap: 8px; min-width: 0; }
+.system-devices-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.system-devices h3, .system-devices p { margin: 0; }
+.system-devices h3 { font-size: 13px; font-weight: 600; color: var(--ink); }
+.system-devices-heading button { gap: 5px; min-height: 28px; font-size: 12px; font-weight: 500; }
+.system-device-list { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); overflow: hidden; }
+.system-device-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 46px; padding: 6px 14px; }
+.system-device-row + .system-device-row { border-top: 1px solid var(--line); }
+.system-device-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.system-device-icon { display: flex; flex: none; color: var(--signal); }
+.system-device-title { min-width: 0; }
+.system-device-title small { margin-top: 2px; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.system-device-name strong { font-size: 13px; font-weight: 500; }
+.driver-status { font-size: 12px; white-space: nowrap; color: var(--palette-23); }
+.driver-status.success-text { color: var(--safe); }
+.system-device-action { display: flex; justify-content: flex-end; min-width: 64px; }
+.system-device-action button { min-height: 28px; padding: 0 12px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.system-device-manager { display: grid; gap: 10px; }
+.system-device-endpoint { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; overflow-wrap: anywhere; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.system-device-endpoint button { min-height: 28px; flex: none; }
+.system-devices > .hint, .system-devices > .connection-error { padding-block: 4px; font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .system-device-row { gap: 8px; padding-inline: 10px; }
+  .system-device-name { gap: 6px; }
+}
+
+.local-session-settings { display: grid; gap: 10px; min-width: 0; }
+.local-settings-link { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 10px 12px; text-align: left; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md); cursor: pointer; }
+.local-settings-link > span { flex: 1; min-width: 0; }
+.local-settings-link svg { flex: none; color: var(--signal); }
+.local-settings-link small { margin-top: 3px; line-height: 1.4; }
+.local-settings-link:hover:not(:disabled) { border-color: var(--signal); }
+.local-settings-link:disabled { opacity: .5; cursor: wait; }
+.local-extended-settings summary, .remote-local-settings > summary { padding: 10px 0; cursor: pointer; font-size: 12px; }
+.system-device-inline { display: grid; gap: 10px; border-top: 1px solid var(--line); padding: 10px 0; }
+.system-device-inline > header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.system-device-inline .system-device-endpoint { flex-wrap: wrap; }

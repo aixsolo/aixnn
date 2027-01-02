@@ -1,0 +1,8 @@
+.remote-voice { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 0; }
+.remote-voice label, .incoming-voice > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.remote-voice input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--signal); }
+.remote-voice [role="status"] { color: var(--muted); font-size: 13px; }
+.incoming-voice { padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+
+.remote-voice .outline, .remote-voice label { min-height: 44px; }
+.remote-voice select { max-width: 240px; min-height: 44px; }

@@ -1,0 +1,281 @@
+.primary-device-settings,
+.primary-device-card,
+.primary-device-block {
+  min-width: 0;
+}
+
+.primary-device-card {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.primary-device-card :is(h3, p, ul, dl, dd) {
+  margin: 0;
+}
+
+.primary-device-card h3 {
+  font-size: 14px;
+  font-weight: var(--weight-strong);
+}
+
+.primary-device-block {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.primary-device-block > :empty {
+  margin-block: -6px;
+}
+
+.primary-device-block + .primary-device-block {
+  border-top: 1px solid var(--line);
+}
+
+.primary-device-toolbar,
+.primary-device-actions,
+.primary-device-request-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-device-toolbar {
+  justify-content: space-between;
+}
+
+.primary-device-identity {
+  flex: 1 1 12rem;
+}
+
+.primary-device-card code {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.primary-device-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--art-panel);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.primary-device-identity .primary-device-badge {
+  margin-inline-start: 8px;
+}
+
+.primary-device-card :is(button, select, input) {
+  min-height: 48px;
+  min-width: 48px;
+  max-width: 100%;
+}
+
+.primary-device-card button {
+  white-space: normal;
+}
+
+.primary-device-card button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.primary-device-card :is(button, select, input):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.primary-device-field,
+.primary-device-verification,
+.primary-device-confirm,
+.primary-device-requests,
+.primary-device-request {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.primary-device-field {
+  width: min(100%, 30rem);
+}
+
+.primary-device-field :is(input, select) {
+  width: 100%;
+}
+
+.primary-device-confirm,
+.primary-device-request {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.primary-device-confirm {
+  background: var(--art-panel);
+}
+
+.primary-device-requests {
+  padding: 0;
+  list-style: none;
+}
+
+.primary-device-endpoints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 8px 16px;
+}
+
+.primary-device-endpoints dt {
+  font-size: 12px;
+}
+
+.primary-device-error {
+  padding: 8px 12px;
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius-lg);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.primary-device-error + .primary-device-error {
+  margin-top: 8px;
+}
+
+.primary-device-prompt {
+  width: min(100%, 460px);
+  max-height: 90dvh;
+}
+
+.modal-backdrop:has(.primary-device-prompt) {
+  z-index: 80;
+}
+
+.primary-device-prompt .primary-device-requests {
+  margin-top: 12px;
+}
+
+.primary-device-actions.primary-device-decisions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+/* Keep the security settings mounted while the detail page owns the content area. */
+.settings-page.has-primary-page > :is(.settings-tabs-bar, .settings-version-footer),
+.settings-page.has-primary-page #settings-panel-security > :not(.primary-device-page) {
+  display: none;
+}
+
+.primary-device-page {
+  min-width: 0;
+  width: min(100%, 580px);
+  margin-inline: auto;
+  align-self: start;
+}
+
+.primary-device-nav {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  align-items: center;
+  padding-block: 4px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.primary-device-nav h2 {
+  margin: 0;
+  font-size: 16px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.primary-device-nav button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  gap: 2px;
+}
+
+.primary-device-nav .text-button { justify-self: start; }
+.primary-device-nav .icon-button { justify-self: end; }
+.primary-device-page .primary-device-block { padding: 18px 2px; gap: 12px; }
+.primary-device-page .primary-device-block > :empty { display: none; }
+.primary-device-page .primary-device-identity { min-width: 0; }
+.primary-device-page .primary-device-identity strong { font-size: 16px; }
+.primary-device-page .primary-device-identity code,
+.primary-device-page .primary-device-recovery code {
+  margin-top: 4px;
+  color: var(--palette-23);
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+
+.primary-device-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.primary-device-page .primary-device-identity h3 {
+  color: var(--palette-23);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.primary-device-page .help-trigger {
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.primary-device-page .help-content {
+  right: 0;
+  left: auto;
+  width: min(275px, calc(100vw - 64px));
+  font-size: 13px;
+}
+
+.primary-device-recovery {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.primary-device-page .primary-device-recovery code { margin-top: 0; }
+.primary-device-recovery .primary-device-field { gap: 4px; }
+.primary-device-recovery .text-button { padding-inline: 0; }
+.primary-device-page .primary-device-note { color: var(--palette-23); }
+.primary-device-page .primary-device-field { width: 100%; font-size: 13px; }
+.primary-device-page .primary-device-field :is(input, select) {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 12px;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 16px;
+}
+.primary-device-page .primary-device-field input::placeholder { font-size: 13px; }
+.primary-device-page .primary-device-actions button { flex: 1 1 auto; }
+.primary-device-page .primary-device-recovery button:not(.help-trigger),
+.primary-device-page .primary-device-actions button { min-height: 44px; }
+.primary-device-settings .primary-device-toolbar { flex-wrap: nowrap; }
+.primary-device-settings .primary-device-identity { min-width: 0; flex: 1; }
+.primary-device-settings .primary-device-entry { min-height: 40px; max-width: 48%; }

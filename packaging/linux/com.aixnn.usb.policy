@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Aixnn</vendor>
+  <vendor_url>https://aixnn.com</vendor_url>
+  <action id="com.aixnn.usb.import">
+    <description>Import one explicitly approved remote USB device</description>
+    <message>Administrator authorization is required to enable the existing USB/IP driver and import the selected remote USB device through Aixnn.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/aixnn-usb-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">--usb-helper</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,15 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "aixnn",
+        "visible": true
+      }
+    ]
+  },
+  "bundle": {
+    "targets": "all",
+    "android": { "versionCode": 1009 }
+  }
+}

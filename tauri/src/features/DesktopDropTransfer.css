@@ -1,0 +1,265 @@
+/* 远程桌面/控制界面外部文件拖放遮罩与紧凑传输浮卡，使用语义化 Token 完整兼容明暗双主题。 */
+.desktop-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--canvas) 76%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.desktop-drop-overlay-card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(100%, 380px);
+  padding: 28px 24px;
+  border: 2px dashed var(--signal);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: var(--floating-shadow, 0 18px 42px rgba(0, 0, 0, 0.22));
+}
+
+.desktop-drop-overlay.is-blocked .desktop-drop-overlay-card {
+  border-color: var(--danger);
+}
+
+.desktop-drop-overlay-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--signal) 14%, var(--panel));
+  color: var(--signal);
+}
+
+.desktop-drop-overlay.is-blocked .desktop-drop-overlay-icon {
+  background: color-mix(in srgb, var(--danger) 14%, var(--panel));
+  color: var(--danger);
+}
+
+.desktop-drop-overlay-card strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.desktop-drop-overlay-card span {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--palette-23);
+}
+
+.desktop-drop-card {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 36;
+  display: grid;
+  gap: 10px;
+  width: min(calc(100vw - 32px), 340px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 12px);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--floating-shadow, 0 16px 36px rgba(0, 0, 0, 0.24));
+}
+
+.desktop-drop-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.desktop-drop-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.desktop-drop-card-title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-drop-card-title .is-ok {
+  color: var(--safe);
+  flex: none;
+}
+
+.desktop-drop-card-title .is-err {
+  color: var(--danger);
+  flex: none;
+}
+
+.desktop-drop-dest {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--palette-23);
+  font-size: 11px;
+  font-weight: 500;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-drop-icon-btn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--palette-23);
+  cursor: pointer;
+}
+
+.desktop-drop-icon-btn:hover {
+  background: var(--hover-bg);
+  color: var(--ink);
+}
+
+.desktop-drop-card-body {
+  display: grid;
+  gap: 6px;
+}
+
+.desktop-drop-current {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-drop-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.desktop-drop-progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.desktop-drop-progress::-webkit-progress-value {
+  background: var(--signal);
+  border-radius: 999px;
+}
+
+.desktop-drop-progress::-moz-progress-bar {
+  background: var(--signal);
+  border-radius: 999px;
+}
+
+.desktop-drop-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--palette-23);
+  font-variant-numeric: tabular-nums;
+}
+
+.desktop-drop-error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.desktop-drop-list {
+  display: grid;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+  margin: 2px 0 0;
+  padding: 6px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.desktop-drop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.desktop-drop-item > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-drop-item-status {
+  flex: none;
+  font-size: 11px;
+  color: var(--palette-23);
+}
+
+.desktop-drop-item[data-state="completed"] .desktop-drop-item-status {
+  color: var(--safe);
+}
+
+.desktop-drop-item[data-state="failed"] .desktop-drop-item-status {
+  color: var(--danger);
+}
+
+.desktop-drop-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.desktop-drop-card-footer .desktop-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 7px;
+}

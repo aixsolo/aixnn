@@ -1,0 +1,184 @@
+/* Modern neutral/cool palettes for all five themes in both light and dark modes (zero yellow/parchment backgrounds). */
+/* flat (default): 清新专业蓝标准主题（暗色），保持深海石板底色、高亮科技蓝主按钮与高辨识翠绿在线态，所有前景色/底色对均满足 WCAG AA >= 4.5:1。 */
+:root { --palette-0: #0b1018; --palette-1: #ffffff; --palette-2: #103224; --palette-3: #103224; --palette-4: #22c55e; --palette-5: #0d121a; --palette-6: #111722; --palette-7: #1a2538; --palette-8: #151d2a; --palette-9: #131a25; --palette-10: #1b2840; --palette-11: #0f1520; --palette-12: #2ea864; --palette-13: #22324d; --palette-14: #263348; --palette-15: #1c2d4a; --palette-16: #4ade80; --palette-17: #364b6e; --palette-18: #8c9db8; --palette-19: #86efac; --palette-20: #d96c7f; --palette-21: #60a5fa; --palette-22: #7cb8ff; --palette-23: #b3c0d4; --palette-24: #f1f5fb; --palette-25: #93c5fd; --palette-26: #9cb0cc; --palette-27: #ff6b81; --palette-28: #dbeafe; --brand-blue: #1d6ce0; --on-primary: #ffffff; --primary-hover: #2b7bf0; --brand-coral: #38bdf8; --brand-yellow: #1b2840; --art-panel: #1b2840; --hard-shadow: #000000; --backdrop: rgba(6,10,18,.74); }
+/* flat (default): 清新专业蓝标准主题（亮色），对齐浅蓝灰侧栏、纯白主区、品牌科技蓝主色与高对比度文本层次。 */
+:root[data-theme="light"] { --palette-0: #0f172a; --palette-1: #ffffff; --palette-2: #e8f8ee; --palette-3: #e8f8ee; --palette-4: #16a34a; --palette-5: #f4f7fb; --palette-6: #f7f9fc; --palette-7: #eef3fa; --palette-8: #f4f7fc; --palette-9: #ffffff; --palette-10: #eff4fb; --palette-11: #f6f8fc; --palette-12: #6ad393; --palette-13: #dbe6f7; --palette-14: #e2e8f2; --palette-15: #e6f0ff; --palette-16: #16a34a; --palette-17: #c7d6ec; --palette-18: #8391a7; --palette-19: #117a37; --palette-20: #e88b98; --palette-21: #1166e3; --palette-22: #1166e3; --palette-23: #5b6578; --palette-24: #1d2433; --palette-25: #0d52bd; --palette-26: #5e6c84; --palette-27: #d92d42; --palette-28: #154da8; --brand-blue: #1166e3; --on-primary: #ffffff; --primary-hover: #0d55c4; --brand-coral: #0ea5e9; --brand-yellow: #eaf2ff; --art-panel: #eaf2ff; --hard-shadow: #0f172a; --backdrop: rgba(15,23,42,.38); }
+/* 暖心卡通主题：对应官网暖奶油/杏橘/暖可可视觉体系，支持独立暗色与亮色配色。 */
+:root[data-style="cartoon"] { --palette-0: #24140e; --palette-1: #ffffff; --palette-2: #14362c; --palette-3: #14362c; --palette-4: #10b981; --palette-5: #1a120e; --palette-6: #1a120e; --palette-7: #1c3d32; --palette-8: #241a15; --palette-9: #241a15; --palette-10: #3b271d; --palette-11: #160e0b; --palette-12: #2f8567; --palette-13: #2f211a; --palette-14: #473127; --palette-15: #35231b; --palette-16: #6ee7b7; --palette-17: #5c3e30; --palette-18: #c09e8d; --palette-19: #86efac; --palette-20: #c46d79; --palette-21: #ff9654; --palette-22: #ffb27d; --palette-23: #d2b5a4; --palette-24: #fff8f1; --palette-25: #ffd7b8; --palette-26: #e2b69d; --palette-27: #ff9aa8; --palette-28: #ffe4cc; --brand-blue: #ff8b42; --on-primary: #211008; --primary-hover: #ffa166; --brand-coral: #fb7185; --brand-yellow: #3b271d; --art-panel: #2d201a; --hard-shadow: #100907; --backdrop: rgba(18,10,6,.68); }
+:root[data-style="cartoon"][data-theme="light"] { --palette-0: #23120b; --palette-1: #fffdf9; --palette-2: #def7ec; --palette-3: #def7ec; --palette-4: #0f766e; --palette-5: #fff8f0; --palette-6: #fff8f0; --palette-7: #ecfdf5; --palette-8: #fffaf4; --palette-9: #fffdf9; --palette-10: #ffe8d1; --palette-11: #fff4e6; --palette-12: #6ee7b7; --palette-13: #fff0e0; --palette-14: #f0d7c3; --palette-15: #ffedd5; --palette-16: #0f766e; --palette-17: #e5c1a7; --palette-18: #8b6553; --palette-19: #0c6246; --palette-20: #ea9ea8; --palette-21: #c2410c; --palette-22: #b83c0a; --palette-23: #6d4a3a; --palette-24: #23120b; --palette-25: #9a3412; --palette-26: #7c5643; --palette-27: #c8283e; --palette-28: #7c2d12; --brand-blue: #c2410c; --on-primary: #ffffff; --primary-hover: #9a3412; --brand-coral: #e11d48; --brand-yellow: #ffedd5; --art-panel: #fff1e2; --hard-shadow: #3b2218; --backdrop: rgba(59,34,24,.28); }
+/* isometric: cool teal & slate without warm amber notice backgrounds */
+:root[data-style="isometric"] { --brand-blue: #16756b; --brand-coral: #2dd4bf; --brand-yellow: #1b4642; --palette-21: #89d9c9; --palette-22: #a6e5d9; --palette-25: #b8eee3; --palette-5: #0c1718; --palette-6: #0c1718; --palette-8: #122224; --palette-9: #172b2d; --palette-14: #2d4d50; --art-panel: #1b383b; --hard-shadow: #081112; --palette-0: #102a26; --palette-1: #ffffff; --palette-2: #173d30; --palette-3: #173d30; --palette-4: #167551; --palette-7: #1b3c33; --palette-10: #182f33; --palette-11: #101d1f; --palette-12: #3b7f66; --palette-13: #22393b; --palette-15: #1b4642; --palette-16: #7bdcb0; --palette-17: #316266; --palette-18: #9fbfb7; --palette-19: #a0e7c4; --palette-20: #bf7d88; --palette-23: #bdd3cd; --palette-24: #edf8f3; --palette-26: #7dd3c7; --palette-27: #ffb2bf; --palette-28: #c7ece6; }
+:root[data-style="isometric"][data-theme="light"] { --palette-21: #176f65; --palette-22: #176f65; --palette-25: #115a52; --palette-5: #f2f7f6; --palette-6: #f2f7f6; --palette-8: #f8fbfa; --palette-9: #ffffff; --palette-14: #c4d9d0; --art-panel: #e2f1ee; --hard-shadow: #bed3ca; --palette-0: #15372c; --palette-1: #ffffff; --palette-2: #ecfaf2; --palette-3: #ecfaf2; --palette-4: #167551; --palette-7: #e6f3ec; --palette-10: #ecf4f3; --palette-11: #f8fbfa; --palette-12: #91bfa7; --palette-13: #e0ece6; --palette-15: #d1fae5; --palette-16: #176e48; --palette-17: #a5cbc5; --palette-18: #607b70; --palette-19: #1b6240; --palette-20: #d1a0aa; --palette-23: #4e695f; --palette-24: #19372e; --palette-26: #4d736b; --palette-27: #a62d49; --palette-28: #1d4b44; }
+/* sketch: converted from legacy parchment/sepia yellow to modern cool graphite studio */
+:root[data-style="sketch"] { --brand-blue: #475569; --brand-coral: #64748b; --brand-yellow: #2e3648; --palette-21: #cbd5e1; --palette-22: #e2e8f0; --palette-25: #f1f5f9; --palette-5: #111318; --palette-6: #111318; --palette-8: #171a21; --palette-9: #1d212a; --palette-14: #3a4152; --art-panel: #252a36; --hard-shadow: #090b0f; --palette-0: #0f172a; --palette-1: #ffffff; --palette-2: #14332b; --palette-3: #14332b; --palette-4: #167551; --palette-7: #183830; --palette-10: #202634; --palette-11: #14171d; --palette-12: #2f7a64; --palette-13: #272c38; --palette-15: #2e3648; --palette-16: #6ee7b7; --palette-17: #475569; --palette-18: #94a3b8; --palette-19: #a7f3d0; --palette-20: #bd8080; --palette-23: #94a3b8; --palette-24: #f8fafc; --palette-26: #94a3b8; --palette-27: #ffb5ae; --palette-28: #e2e8f0; }
+:root[data-style="sketch"][data-theme="light"] { --palette-21: #334155; --palette-22: #334155; --palette-25: #1e293b; --palette-5: #f4f5f7; --palette-6: #f4f5f7; --palette-8: #f9fafb; --palette-9: #ffffff; --palette-14: #cbd2dc; --art-panel: #e9edf3; --hard-shadow: #cbd2dc; --palette-0: #0f172a; --palette-1: #ffffff; --palette-2: #ecfdf5; --palette-3: #ecfdf5; --palette-4: #0c8460; --palette-7: #eef2f6; --palette-10: #eef1f6; --palette-11: #ffffff; --palette-12: #86cdb4; --palette-13: #e5e7eb; --palette-15: #e2e8f0; --palette-16: #0f766e; --palette-17: #94a3b8; --palette-18: #64748b; --palette-19: #0a664b; --palette-20: #d49d92; --palette-23: #475569; --palette-24: #0f172a; --palette-26: #64748b; --palette-27: #a03931; --palette-28: #1e293b; }
+/* business: cool enterprise blue & slate without warm amber notice fills */
+:root[data-style="business"] {
+  --palette-0: #132338; --palette-1: #ffffff; --palette-2: #143b32; --palette-3: #143b32;
+  --palette-4: #147d58; --palette-5: #101924; --palette-6: #101924; --palette-7: #17382e;
+  --palette-8: #172332; --palette-9: #1b2939; --palette-10: #16243b; --palette-11: #162130;
+  --palette-12: #397f64; --palette-13: #28394d; --palette-14: #3c4c60; --palette-15: #b8cbea;
+  --palette-16: #6bd4a1; --palette-17: #355482; --palette-18: #a2b2c7; --palette-19: #8be1b8;
+  --palette-20: #bb7581; --palette-21: #9ac0ff; --palette-22: #bed6ff; --palette-23: #b7c5d8;
+  --palette-24: #edf3fc; --palette-25: #c6dcff; --palette-26: #93b4e0; --palette-27: #ffb2bf; --palette-28: #cbdcf7;
+  --brand-blue: #245fc4; --brand-coral: #7e9bb8; --brand-yellow: #c8d8ee; --art-panel: #23364f; --hard-shadow: #0b1420; --backdrop: #08101bcc;
+}
+:root[data-style="business"][data-theme="light"] {
+  --palette-0: #172d4d; --palette-2: #f0fdf4; --palette-3: #eaf7f0; --palette-4: #147d58;
+  --palette-5: #eef2f7; --palette-6: #eef2f7; --palette-7: #eaf7f0; --palette-8: #ffffff;
+  --palette-9: #ffffff; --palette-10: #e6effc; --palette-11: #ffffff; --palette-12: #8cbea6;
+  --palette-13: #d9e4f2; --palette-14: #bcc8d9; --palette-16: #176d4b; --palette-17: #96b7e6;
+  --palette-18: #54667d; --palette-19: #16613f; --palette-20: #d19ca6; --palette-21: #1f4f9e;
+  --palette-22: #1f4f9e; --palette-23: #3f526b; --palette-24: #132540; --palette-25: #17417a;
+  --palette-26: #466694; --palette-27: #a93148; --palette-28: #1a3a9c;
+  --art-panel: #e6effc; --hard-shadow: #c8d4e3; --backdrop: #172d4d66;
+}
+/* linear: ultra-clean zinc & violet without warm amber notice fills */
+:root[data-style="linear"] {
+  --palette-0: #202027; --palette-1: #ffffff; --palette-2: #14372c; --palette-3: #19372e;
+  --palette-4: #237b55; --palette-5: #101014; --palette-6: #101014; --palette-7: #1a352c;
+  --palette-8: #1a1a21; --palette-9: #1d1d24; --palette-10: #252532; --palette-11: #15151a;
+  --palette-12: #3f765b; --palette-13: #31313e; --palette-14: #464758; --palette-15: #dddafa;
+  --palette-16: #7ccea2; --palette-17: #5b5a78; --palette-18: #aeb0be; --palette-19: #a2ddbd;
+  --palette-20: #b87082; --palette-21: #c3bdff; --palette-22: #d2cdff; --palette-23: #c5c6d4;
+  --palette-24: #f2f2f7; --palette-25: #dcd6ff; --palette-26: #b0add0; --palette-27: #ff9cb4; --palette-28: #dcd9f5;
+  --brand-blue: #6256c7; --brand-coral: #9590b8; --brand-yellow: #dddafa; --art-panel: #292638; --hard-shadow: #0a0a0d; --backdrop: #09090ccf;
+}
+:root[data-style="linear"][data-theme="light"] {
+  --palette-0: #1e1e26; --palette-2: #edf9f1; --palette-3: #edf9f1; --palette-4: #237b55;
+  --palette-5: #f1f1f6; --palette-6: #f1f1f6; --palette-7: #edf9f1; --palette-8: #ffffff;
+  --palette-9: #ffffff; --palette-10: #eaeaf2; --palette-11: #fafafc; --palette-12: #98bca7;
+  --palette-13: #dcdce8; --palette-14: #c6c8d6; --palette-16: #267348; --palette-17: #adb0c7;
+  --palette-18: #5e6070; --palette-19: #22623e; --palette-20: #d199a8; --palette-21: #5241ab;
+  --palette-22: #5241ab; --palette-23: #4b4d5e; --palette-24: #1d1d26; --palette-25: #433294;
+  --palette-26: #63607f; --palette-27: #a93655; --palette-28: #363259;
+  --art-panel: #eaeaf2; --hard-shadow: #d5d4e3; --backdrop: #15151d66;
+}
+
+/* Shared theme contract. Every app surface, including secondary windows, consumes these tokens.
+   Do not set --on-primary or --primary-hover on bare :root here because test-style-themes evaluates
+   :root declarations in source order; non-flat styles set them explicitly below. */
+:root {
+  color-scheme: dark;
+  --font-ui: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --radius-xs: 6px; --radius-sm: 10px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 20px;
+  --weight-heading: 600; --weight-strong: 600; --accent-border-width: 1px; --chrome-border-width: 1px; --press-scale: .985;
+  --on-decoration: #141416;
+  /* 扁平极细描边卡片架构（零重阴影），仅保留浮层与弹窗的轻量投影层次。 */
+  --surface-shadow: none;
+  --button-shadow: none;
+  --floating-shadow: 0 6px 18px color-mix(in srgb, var(--hard-shadow) 36%, transparent), 0 22px 48px -10px color-mix(in srgb, var(--hard-shadow) 42%, transparent);
+  --dialog-shadow: 0 10px 28px color-mix(in srgb, var(--hard-shadow) 40%, transparent), 0 28px 72px -14px color-mix(in srgb, var(--hard-shadow) 54%, transparent);
+  --selection-shadow: 0 1px 3px color-mix(in srgb, var(--hard-shadow) 32%, transparent);
+  --hover-bg: var(--palette-13);
+  --selection-bg: var(--palette-10);
+  --danger: var(--palette-27); --danger-bg: color-mix(in srgb, var(--danger) 10%, var(--panel)); --danger-line: var(--palette-20);
+  --terminal-bg: var(--palette-11); --terminal-ink: var(--ink); --terminal-line: var(--line); --desktop-bg: var(--canvas);
+}
+/* 浅色模式下沿用零阴影极简边框卡片，浮层保留柔和轻量环境投影。 */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface-shadow: none;
+  --button-shadow: none;
+  --floating-shadow: 0 4px 14px color-mix(in srgb, var(--hard-shadow) 7%, transparent), 0 20px 44px -8px color-mix(in srgb, var(--hard-shadow) 11%, transparent);
+  --dialog-shadow: 0 8px 24px color-mix(in srgb, var(--hard-shadow) 7%, transparent), 0 24px 64px -12px color-mix(in srgb, var(--hard-shadow) 14%, transparent);
+  --selection-shadow: 0 1px 2px color-mix(in srgb, var(--hard-shadow) 8%, transparent);
+}
+/* Non-flat themes retain white primary button ink and tinted brand hover states. */
+:root:is([data-style="isometric"], [data-style="sketch"], [data-style="business"], [data-style="linear"]) {
+  --on-primary: #ffffff;
+  --primary-hover: color-mix(in srgb, var(--brand-blue) 85%, #000);
+}
+:root[data-style="isometric"] {
+  --radius-xs: 3px; --radius-sm: 5px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 12px;
+  --weight-heading: 700; --weight-strong: 600; --accent-border-width: 2px; --chrome-border-width: 1px;
+  --surface-shadow: 0 5px 14px color-mix(in srgb, var(--hard-shadow) 35%, transparent);
+  --button-shadow: 0 2px 0 var(--hard-shadow);
+}
+:root[data-style="sketch"] {
+  --radius-xs: 6px 3px 5px 4px; --radius-sm: 10px 5px 9px 6px; --radius-md: 14px 7px 13px 8px;
+  --radius-lg: 20px 10px 22px 12px; --radius-xl: 24px 14px 20px 10px;
+  --weight-heading: 750; --weight-strong: 650; --accent-border-width: 2px; --chrome-border-width: 1px;
+  --surface-shadow: 2px 3px 0 var(--hard-shadow); --button-shadow: 1px 2px 0 var(--hard-shadow);
+}
+/* 暖心卡通形态契约：大圆角奶油卡片与轻快按压质感，避免硬朗直角。 */
+:root[data-style="cartoon"] {
+  --radius-xs: 8px; --radius-sm: 12px; --radius-md: 16px; --radius-lg: 20px; --radius-xl: 26px;
+  --weight-heading: 750; --weight-strong: 650; --accent-border-width: 2px; --chrome-border-width: 1px; --press-scale: .975;
+  --surface-shadow: 0 4px 0 var(--hard-shadow), 0 10px 24px color-mix(in srgb, var(--hard-shadow) 24%, transparent);
+  --button-shadow: 0 3px 0 var(--hard-shadow);
+  --dialog-shadow: 0 6px 0 var(--hard-shadow), 0 24px 64px color-mix(in srgb, var(--hard-shadow) 38%, transparent);
+}
+:root[data-style="cartoon"][data-theme="light"] {
+  --surface-shadow: 0 3px 0 color-mix(in srgb, var(--hard-shadow) 20%, transparent), 0 10px 22px color-mix(in srgb, var(--hard-shadow) 8%, transparent);
+  --button-shadow: 0 2px 0 color-mix(in srgb, var(--hard-shadow) 28%, transparent);
+  --dialog-shadow: 0 5px 0 color-mix(in srgb, var(--hard-shadow) 22%, transparent), 0 24px 60px color-mix(in srgb, var(--hard-shadow) 16%, transparent);
+}
+:root:is([data-style="business"], [data-style="linear"]) {
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --weight-heading: 600; --weight-strong: 600; --accent-border-width: 1px; --chrome-border-width: 1px; --press-scale: 1;
+  --radius-xs: 3px; --radius-sm: 5px; --radius-md: 8px; --radius-lg: 8px; --radius-xl: 10px;
+  --on-decoration: var(--palette-0); --surface-shadow: 0 2px 8px color-mix(in srgb, var(--hard-shadow) 18%, transparent); --button-shadow: none;
+}
+:root[data-style="linear"] {
+  --radius-xs: 3px; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 6px; --radius-xl: 8px;
+  --surface-shadow: none; --selection-shadow: none;
+}
+
+:root:is([data-style="business"], [data-style="linear"]) :is(.device-card, .connect-card, .mini-card:first-child, .mini-card:last-child) { border-top-color: var(--line); }
+:root:is([data-style="business"], [data-style="linear"]) :is(.brand span, .art-kicker) { color: var(--signal); background: var(--art-panel); }
+:root:is([data-style="business"], [data-style="linear"]) .art-banner { min-height: auto; padding: 20px; background: var(--panel); }
+:root:is([data-style="business"], [data-style="linear"]) .art-banner h2 { font-size: 20px; }
+:root:is([data-style="business"], [data-style="linear"]) .art-banner p { max-width: 54ch; font-size: 12px; }
+:root[data-style="sketch"] :is(.outline, .segmented, .temporary-password) { border-style: dashed; }
+/* Keep native form controls and less common entrypoints inside the same theme contract. */
+button, input, select, textarea { font-family: var(--font-ui); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--signal); }
+::selection { background: var(--selection-bg); color: var(--ink); }
+.inventory-list, .simple-file-browser, .simple-terminal, .device-information, .general-settings, .account-menu, .session-setup, .tool-guidance { box-shadow: var(--surface-shadow); }
+.control-overlay .connection-control-bar { box-shadow: var(--floating-shadow); }
+
+/* Each style carries its own elevation and scrim, including update dialogs. */
+:root[data-style="isometric"] {
+  --backdrop: #0d2324b8;
+  --dialog-shadow: 0 28px 64px #071a1c66, 0 8px 0 var(--hard-shadow);
+}
+:root[data-style="isometric"][data-theme="light"] { --backdrop: #183d354d; }
+/* Update backdrop scrims to cool neutral charcoal without warm brown tint. */
+:root[data-style="sketch"] {
+  --backdrop: #0b0e14b8;
+  --dialog-shadow: 4px 6px 0 var(--hard-shadow), 0 24px 60px #090b0f40;
+}
+:root[data-style="sketch"][data-theme="light"] { --backdrop: #0f172a52; }
+:root[data-style="business"] { --dialog-shadow: 0 24px 72px #08101b40, 0 4px 12px #08101b1a; }
+:root[data-style="linear"] { --dialog-shadow: 0 24px 80px #09090c4d, 0 0 0 1px var(--line); }
+.modal { box-shadow: var(--dialog-shadow); }
+
+/* Preview the same interface structure so palette and shape are easy to compare. */
+/* 默认活力扁平主题缩略预览：浅冷蓝灰侧栏 + 科技蓝主高亮 + 纯白内容卡 */
+.theme-preview-flat { background: #f4f7fb; border-color: #c7d6ec; border-radius: 10px; }
+.theme-preview-flat .preview-sidebar { background: #f4f7fb; border-right: 1px solid #dbe6f7; }
+.theme-preview-flat .preview-sidebar b:first-child { background: #1166e3; }
+.theme-preview-flat .preview-content { background: #ffffff; }
+.theme-preview-flat .preview-content > b:first-child { background: #1166e3; }
+.theme-preview-flat .preview-content > i b { border-color: #dbe6f7; border-radius: 6px; box-shadow: none; }
+.theme-preview-isometric { background: #f2f7f6; border-color: #c4d9d0; border-radius: 4px; }
+.theme-preview-isometric .preview-sidebar { background: #176f65; }
+.theme-preview-isometric .preview-content > b:first-child { background: #176f65; }
+.theme-preview-isometric .preview-content > i b { border-color: #c4d9d0; box-shadow: 2px 3px 0 #bed3ca; }
+.theme-preview-sketch { background: #f4f5f7; border-color: #cbd2dc; border-radius: 8px 4px 7px 5px; }
+.theme-preview-sketch .preview-sidebar { background: #334155; }
+.theme-preview-sketch .preview-content > b:first-child { background: #334155; }
+.theme-preview-sketch .preview-content > i b { background: #ffffff; border: 1px dashed #94a3b8; border-radius: 5px 2px 4px 3px; }
+.theme-preview-sketch .preview-content > b { background: #cbd2dc; }
+.theme-preview-isometric .preview-content > b { background: #b0c9bd; }
+.theme-preview-flat .preview-content > b { background: #c7d6ec; }
+/* 暖心卡通预览缩略卡：奶白底板 + 焦糖侧栏 + 杏橘高亮卡片 */
+.theme-preview-cartoon { background: #fff8f0; border-color: #f0d7c3; border-radius: 12px; }
+.theme-preview-cartoon .preview-sidebar { background: #3b2218; }
+.theme-preview-cartoon .preview-sidebar b { background: #d6a78c; border-radius: 999px; }
+.theme-preview-cartoon .preview-sidebar b:first-child { background: #ff9d5c; }
+.theme-preview-cartoon .preview-content { background: #fffdf9; }
+.theme-preview-cartoon .preview-content > b { background: #f0d7c3; }
+.theme-preview-cartoon .preview-content > b:first-child { background: #ea580c; }
+.theme-preview-cartoon .preview-content > i b { border-color: #f0d7c3; border-radius: 7px; background: #fffaf4; box-shadow: 0 2px 0 #f0d7c3; }

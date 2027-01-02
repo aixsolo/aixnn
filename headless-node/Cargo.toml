@@ -1,0 +1,89 @@
+[package]
+name = "aixnn-node"
+version = "0.1.9"
+edition = "2021"
+rust-version = "1.90"
+license = "AGPL-3.0-or-later"
+description = "Shared AIXNN device receiver library"
+
+[lib]
+name = "aixnn_node"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "aixnn-cli"
+path = "src/bin/aixnn-cli.rs"
+required-features = ["cli"]
+
+[features]
+unix-workspace = []
+# Opt-in headless CLI server/client feature so Tauri (`default-features = false`)
+# never pulls duplicate runtime or SSH dependencies.
+cli = [
+    "unix-workspace",
+    "tokio/rt-multi-thread",
+    "tokio/signal",
+    "tokio/process",
+    "tokio/io-std",
+    "dep:reqwest",
+    "dep:russh",
+    "dep:portable-pty",
+    "dep:rcgen",
+    "dep:get_if_addrs",
+    "dep:fs2",
+    "dep:md-5",
+    "dep:sha1",
+    "dep:ipnet",
+    "dep:chacha20poly1305",
+    "dep:x25519-dalek",
+    "dep:hkdf",
+]
+
+[dependencies]
+md-5 = { version = "0.10", optional = true }
+sha1 = { version = "0.10", optional = true }
+ipnet = { version = "2", features = ["serde"], optional = true }
+chacha20poly1305 = { version = "0.10", optional = true }
+x25519-dalek = { version = "3.0", features = ["static_secrets"], optional = true }
+hkdf = { version = "0.12", optional = true }
+axum = { version = "0.7", features = ["json", "query"] }
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+ed25519-dalek = { version = "3.0", default-features = false, features = ["zeroize"] }
+fs2 = { version = "0.4", optional = true }
+futures-util = "0.3"
+get_if_addrs = { version = "0.5", optional = true }
+getrandom = "0.3"
+hmac = "0.12"
+portable-pty = { version = "0.9", optional = true }
+quinn = { version = "0.11.9", default-features = false, features = ["rustls-ring", "runtime-tokio"] }
+rcgen = { version = "0.14.8", default-features = false, features = ["ring"], optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"], optional = true }
+russh = { version = "0.66", default-features = false, features = ["ring", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-ecdh", "key-ecdsa", "key-rsa"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+socket2 = "0.6.5"
+thiserror = "2"
+tokio = { version = "1.53.3", features = ["macros", "net", "rt", "sync", "time", "io-util"] }
+tokio-tungstenite = { version = "0.24", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
+url = "2"
+uuid = { version = "1", features = ["serde", "v4"] }
+zeroize = { version = "1", features = ["derive"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+http-body-util = "0.1"
+tower = "0.5"
+rcgen = { version = "0.14.8", default-features = false, features = ["ring"] }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+strip = true

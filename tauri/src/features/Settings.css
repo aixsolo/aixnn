@@ -1,0 +1,309 @@
+/* 居中分组设置页（Tabs + 内容区 + 底部固定版本更新栏），兼容 Dark / Light 语义化主题 Token。 */
+.settings-page {
+  width: 100%;
+  max-width: 760px;
+  min-height: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+/* 顶部分类标签栏：紧凑单行可横向滚动，避免多层堆叠。 */
+.settings-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.settings-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+.settings-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 0 auto;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--palette-23);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.settings-tab-btn:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--signal) 7%, transparent);
+}
+.settings-tab-btn.is-active {
+  color: var(--signal);
+  border-color: color-mix(in srgb, var(--signal) 28%, transparent);
+  background: var(--panel);
+  font-weight: 600;
+  box-shadow: var(--selection-shadow);
+}
+.settings-tab-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.settings-panel-stack {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.settings-sub-seg {
+  margin: 0;
+}
+.settings-compact-btn {
+  min-height: 30px;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.settings-group {
+  display: grid;
+  gap: 8px;
+}
+/* 设置分组标题添加主题色小图标点缀，增强分组结构清晰度。 */
+.settings-group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--palette-23);
+}
+.settings-group-label svg {
+  color: var(--signal);
+}
+.settings-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  overflow: visible;
+}
+.settings-account-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.settings-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--art-panel);
+  color: var(--signal);
+  font-size: 14px;
+  font-weight: 600;
+}
+.settings-account-meta {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.settings-account-meta strong {
+  font-size: 13.5px;
+  font-weight: var(--weight-strong);
+}
+.settings-account-meta small {
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-inline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.settings-inline-row + .settings-inline-row {
+  border-top: 1px solid var(--line);
+}
+/* 保持底部与末尾行的 HelpTip 浮层不被裁切，同时保留容器四角圆角。 */
+.settings-page .settings-list { overflow: visible; }
+.settings-page .settings-list > .setting-row:first-child { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+.settings-page .settings-list > .setting-row:last-child { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
+.settings-page .setting-row {
+  min-height: 48px;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.settings-page .setting-row small {
+  margin-top: 2px;
+  line-height: 1.4;
+}
+/* 为设置项右侧胶囊操作按钮补齐明确描边与字重，保证与浅色或深色背景形成清晰分层。 */
+.settings-page .setting-row .text-button {
+  min-height: 30px;
+  padding-inline: 10px;
+  border: 1px solid var(--palette-17);
+  border-radius: 999px;
+  background: var(--palette-10);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+.settings-page .setting-row .text-button:hover {
+  background: var(--palette-13);
+  border-color: var(--palette-18);
+}
+
+.settings-page .general-settings { margin: 0; padding: 6px 16px; box-shadow: var(--surface-shadow); }
+.settings-page .general-settings h2 { margin: 8px 0 4px; font-size: 12.5px; color: var(--palette-23); font-weight: 500; }
+.settings-page .general-setting { min-height: 46px; padding: 8px 0; }
+.settings-page .general-setting input { margin: 0 0 0 12px; }
+.settings-page .settings-list { box-shadow: var(--surface-shadow); }
+.settings-page .device-access-settings { padding: 4px 16px; }
+.settings-page .device-access-settings .policy-line { margin-top: 0; padding-block: 10px; }
+.settings-page .device-access-settings .policy-line:first-of-type { border-top: 0; }
+.settings-page .device-access-settings .general-setting { padding: 10px 0; border-top: 1px solid var(--line); min-height: 44px; }
+.settings-page .device-access-settings .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.settings-page .device-access-settings .section-heading h2 { margin: 0; font-size: 13.5px; }
+.settings-page .device-access-settings .outline,
+.settings-page .device-access-settings .primary { min-height: 28px; height: 28px; padding: 0 11px; font-size: 12px; font-weight: 500; }
+.settings-dialog .device-access-settings, .settings-dialog .art-picker { border: 0; box-shadow: none; padding: 0; margin: 0; }
+.settings-dialog .device-access-settings > .section-heading { display: none; }
+
+/* 设备安全与审计统一卡片（3 行紧凑排版 + 抽屉承载低频管理） */
+.local-governance {
+  display: grid;
+  gap: 10px;
+}
+.local-governance-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 10px 16px;
+  flex-wrap: wrap;
+}
+.local-governance-row + .local-governance-row {
+  border-top: 1px solid var(--line);
+}
+.local-governance-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.local-governance-id-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.local-governance-id-line code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--palette-23);
+}
+.local-governance-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--art-panel);
+  color: var(--signal);
+}
+.local-governance-meta {
+  flex: 1;
+  min-width: 140px;
+  display: grid;
+  gap: 2px;
+}
+.local-governance-meta strong {
+  font-size: 13px;
+  font-weight: var(--weight-strong);
+}
+.local-governance-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.local-governance-btn {
+  min-height: 28px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.local-grant-row {
+  min-height: 52px;
+  padding: 8px 14px;
+}
+.local-governance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.local-governance-transfer {
+  display: grid;
+  gap: 8px;
+}
+
+/* 设置页底部固定版本与更新栏 */
+.settings-version-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  flex-wrap: wrap;
+}
+.settings-version-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--palette-23);
+}
+.settings-version-text strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .settings-account-row, .settings-inline-row, .local-governance-row { padding-inline: 12px; }
+  .settings-inline-row { flex-wrap: wrap; }
+  .settings-tab-btn { padding-inline: 9px; font-size: 12px; }
+}
+
+.settings-preferences-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.settings-preferences-heading .text-button { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+.settings-environment { min-width: 0; gap: 12px; }
+.settings-environment > h2 { scroll-margin-top: 16px; font-weight: 600; color: var(--ink); }
+.settings-environment > section { min-width: 0; }

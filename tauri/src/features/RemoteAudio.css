@@ -1,0 +1,6 @@
+.remote-audio { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-block: 12px; }
+.remote-audio > button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.remote-audio > label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.remote-audio input[type="range"] { width: 120px; min-height: 44px; accent-color: var(--signal); }
+.remote-audio .hint { margin: 0; }
+.remote-audio > .connection-error { flex-basis: 100%; margin: 0; }

@@ -1,0 +1,314 @@
+.remote-proxy { display: grid; gap: 12px; min-width: 0; }
+.remote-proxy > label:not(.remote-proxy-check) { display: grid; gap: 6px; }
+.remote-proxy select { width: 100%; min-height: 34px; }
+.remote-proxy-check { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.remote-proxy-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.remote-proxy button { min-height: 32px; font-weight: 500; }
+.remote-proxy p { margin: 0; }
+.remote-proxy code { overflow-wrap: anywhere; }
+.remote-proxy dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; }
+.remote-proxy dd { margin: 0; }
+.remote-proxy-check input[type="checkbox"] { width: 16px; height: 16px; min-height: 0; flex: 0 0 16px; margin: 0; }
+
+/* Multi-row port forwarding and USB mapping cards bound to semantic theme tokens. */
+.mapping-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+.mapping-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mapping-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mapping-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.mapping-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  min-width: 0;
+}
+.mapping-row.is-active {
+  border-color: var(--signal);
+}
+.mapping-row-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.mapping-row-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.mapping-row-meta strong {
+  font-size: 13px;
+  font-weight: var(--weight-strong);
+  overflow-wrap: anywhere;
+}
+.mapping-row-meta small {
+  font-size: 12px;
+  color: var(--palette-23);
+  overflow-wrap: anywhere;
+}
+.mapping-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.mapping-endpoint-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.mapping-host-prefix {
+  font-size: 12px;
+  color: var(--palette-23);
+}
+.mapping-port-input {
+  width: 78px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+.mapping-target-select {
+  width: auto;
+  min-width: 132px;
+  max-width: 210px;
+  height: 30px;
+  min-height: 30px;
+  font-size: 12.5px;
+}
+.mapping-arrow {
+  color: var(--palette-23);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Clickable pill status badge switch (ON / OFF / Busy). */
+.mapping-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--palette-23);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+.mapping-status-badge:hover:not(:disabled) {
+  border-color: var(--signal);
+  color: var(--ink);
+}
+.mapping-status-badge:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.mapping-status-badge.is-active {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink, #fff);
+}
+.mapping-status-badge.is-active:hover:not(:disabled) {
+  color: var(--signal-ink, #fff);
+  filter: brightness(0.96);
+}
+.mapping-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+.mapping-status-badge.is-active .mapping-badge-dot {
+  opacity: 1;
+}
+
+/* 控制端结构化 USB 锁盘错误卡片：复用明暗色语义 Token，提供原因说明与重试操作。 */
+.usb-error-card {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius-md);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.usb-error-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.usb-error-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.usb-error-card-close {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  color: currentColor;
+}
+.usb-error-card-detail,
+.usb-error-card-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.usb-error-card-hint {
+  color: var(--ink);
+  opacity: 0.85;
+}
+.usb-error-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+.usb-error-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.mapping-icon-btn {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Host-side background resident toggle card and compact add-mapping form. */
+.resident-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+.resident-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.resident-card-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.resident-card-copy strong {
+  font-size: 13.5px;
+  font-weight: var(--weight-strong);
+}
+.resident-card-copy small {
+  font-size: 12px;
+  color: var(--palette-23);
+  line-height: 1.4;
+}
+.mapping-add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  align-items: end;
+  padding-top: 4px;
+}
+.mapping-add-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--palette-23);
+}
+.mapping-add-form input {
+  height: 32px;
+  min-height: 32px;
+}
+.mapping-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  font-size: 12px;
+  color: var(--ink);
+}
+/* 同账号/安全码免授权框直连时展示真实进度状态条，使用语义化主题 Token 兼容深浅色。 */
+.remote-proxy-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--signal) 28%, var(--line));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--signal) 7%, var(--panel));
+  color: var(--ink);
+}
+.remote-proxy-progress svg {
+  flex: none;
+  color: var(--signal);
+}
+.remote-proxy-progress > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.remote-proxy-progress strong {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.remote-proxy-progress small {
+  font-size: 12px;
+  color: var(--palette-23);
+}

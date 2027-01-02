@@ -1,0 +1,18 @@
+{
+  "productName": "aixnn",
+  "build": {
+    "beforeBundleCommand": "python3 ../packaging/prepare-linux-usb-bundle.py"
+  },
+  "bundle": {
+    "linux": {
+      "deb": {
+        "desktopTemplate": "../../packaging/linux/aixnn.desktop.hbs",
+        "depends": ["pkexec | policykit-1", "polkitd | policykit-1", "kmod", "libusb-1.0-0"],
+        "files": {
+          "/usr/libexec/aixnn-usb-helper": "target/linux-usb-bundle/aixnn-usb-helper",
+          "/usr/share/polkit-1/actions/com.aixnn.usb.policy": "../../packaging/linux/com.aixnn.usb.policy"
+        }
+      }
+    }
+  }
+}

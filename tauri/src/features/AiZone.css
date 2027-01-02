@@ -1,0 +1,1098 @@
+/* 居中限定 AI 工作区最大宽度以保证宽屏下的阅读与操作专注度。 */
+.ai-zone-device,
+.ai-zone-workspace {
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ai-zone-summary-card,
+.ai-node-card,
+.ai-publish-panel,
+.ai-mini-card,
+.ai-tunnel-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--surface-shadow);
+}
+
+.ai-tunnel-box,
+.ai-mini-card {
+  background: var(--canvas);
+  box-shadow: none;
+}
+
+.ai-metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ai-metrics-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ai-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ai-badge-pill.is-signal {
+  color: var(--signal);
+  border-color: color-mix(in srgb, var(--signal) 32%, var(--line));
+  background: color-mix(in srgb, var(--signal) 10%, var(--panel));
+}
+
+.ai-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ai-status-pill.is-live {
+  color: var(--safe);
+  border-color: color-mix(in srgb, var(--safe) 35%, var(--line));
+  background: color-mix(in srgb, var(--safe) 12%, var(--panel));
+}
+
+.ai-preset-bar,
+.ai-filter-bar,
+.ai-action-row,
+.ai-mini-actions,
+.ai-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ai-preset-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.ai-preset-chip:hover {
+  border-color: color-mix(in srgb, var(--signal) 36%, var(--line));
+}
+
+.ai-preset-chip.is-active {
+  color: var(--signal);
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 12%, var(--panel));
+}
+
+.ai-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+@media (max-width: 480px) {
+  .ai-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ai-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ai-field input,
+.ai-field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.ai-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ai-action-block,
+.ai-device-nodes,
+.ai-node-list {
+  display: grid;
+  gap: 12px;
+}
+
+.ai-device-nodes-head,
+.ai-mini-head,
+.ai-node-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-device-nodes-head span,
+.ai-node-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ai-node-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ai-primary-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--signal) 34%, var(--line));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--signal) 8%, var(--canvas));
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.ai-primary-link:hover {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 14%, var(--canvas));
+}
+
+.ai-primary-link code {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+.ai-copy-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--signal);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ai-routes-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.ai-routes-list > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .ai-routes-list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ai-routes-list dt {
+  color: var(--muted);
+}
+
+.ai-routes-list dd {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-routes-list code {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+/* 弹窗内置面板去掉外层卡片边框与阴影，避免 ModalShell 套框双重边框。 */
+.ai-publish-panel.ai-publish-modal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ai-tunnel-modal-body {
+  display: grid;
+  gap: 12px;
+}
+
+.ai-tunnel-modal-body > p {
+  margin: 0;
+  color: var(--palette-23);
+  font-size: 13px;
+}
+
+.ai-empty-card {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 20px 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+.ai-empty-card h2,
+.ai-empty-card p {
+  margin: 0;
+}
+
+/* ── AI 工具分享新版布局、竖向 Tabs 模态框与紧凑控件样式（完全基于语义化 Token 兼容暗/亮主题） ── */
+
+/* 使用复合选择器提高权重，防止全局 styles.css 后置的 .outline/.primary/.danger-button 规则覆盖紧凑尺寸与内边距。 */
+button.ai-compact-btn,
+.primary.ai-compact-btn,
+.outline.ai-compact-btn,
+.danger-button.ai-compact-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+button.ai-small-btn,
+.primary.ai-small-btn,
+.outline.ai-small-btn,
+.danger-button.ai-small-btn {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ai-small-chip {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ai-summary-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ai-global-switch-wrap,
+.ai-tool-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ai-magic-links-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+
+.ai-magic-link-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.ai-magic-link-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.ai-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ai-rescan-icon-btn {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+
+.ai-rescan-icon-btn:hover:not(:disabled) {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* ── 卡片头部账号 Popover 与内联设备权限行 ── */
+
+.ai-tool-account-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-import-trigger {
+  cursor: pointer;
+  border-color: color-mix(in srgb, var(--signal) 36%, var(--line));
+  color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 8%, var(--panel));
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.ai-import-trigger:hover:not(:disabled) {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 15%, var(--panel));
+}
+
+.ai-import-trigger.is-imported {
+  border-color: color-mix(in srgb, var(--safe) 40%, var(--line));
+  color: var(--safe);
+  background: color-mix(in srgb, var(--safe) 10%, var(--panel));
+}
+
+.ai-account-popover {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--signal) 34%, var(--line));
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  box-shadow: var(--surface-shadow);
+  font-size: 12px;
+}
+
+.ai-account-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-account-popover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ai-orca-links-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 12px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+
+.ai-card-devices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding-top: 8px;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.ai-card-devices-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ai-card-device-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.ai-card-device-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+
+.ai-card-device-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.ai-card-device-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.ai-mini-switch {
+  transform: scale(0.84);
+  transform-origin: right center;
+}
+
+.ai-device-modal {
+  width: min(540px, 92vw);
+  max-width: 540px;
+}
+
+.ai-modal-footer-left {
+  margin-right: auto;
+}
+
+.ai-tool-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.ai-tool-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--surface-shadow);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.ai-tool-card.is-enabled {
+  border-color: color-mix(in srgb, var(--signal) 42%, var(--line));
+}
+
+.ai-tool-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ai-tool-title-block {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ai-tool-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-tool-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ai-tool-metrics strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ai-legacy-details {
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+.ai-legacy-details > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ── AI 工具属性管理模态框（左侧功能分组竖向 Tabs + 右侧内容区） ── */
+
+.ai-manage-modal {
+  width: min(860px, 94vw);
+  max-width: 860px;
+}
+
+.ai-modal-shell-grid {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ai-modal-vtabs {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+}
+
+.ai-vtab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.ai-vtab-btn:hover {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+.ai-vtab-btn.is-active {
+  color: var(--signal);
+  border-color: color-mix(in srgb, var(--signal) 34%, var(--line));
+  background: color-mix(in srgb, var(--signal) 10%, var(--panel));
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+/* 窄屏（如 680px 以下）自动切换为紧凑横向分段 Tabs，避免竖排按钮误读为普通文本列表。 */
+@media (max-width: 700px) {
+  .ai-modal-shell-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ai-modal-vtabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .ai-vtab-btn {
+    justify-content: center;
+    text-align: center;
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .ai-vtab-btn.is-active {
+    box-shadow: none;
+    border-color: var(--signal);
+    background: color-mix(in srgb, var(--signal) 12%, var(--panel));
+  }
+}
+
+.ai-modal-content {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  max-height: min(64vh, 560px);
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.ai-tab-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.ai-panel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-manual-add-card,
+.ai-device-policy-card,
+.ai-subcard {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+}
+
+.ai-device-policy-list,
+.ai-imported-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ai-device-policy-head,
+.ai-subcard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-whitelist-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.ai-device-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ai-device-identity code {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ai-device-status-group,
+.ai-inline-confirm,
+.ai-inline-action-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-quota-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 8px 10px;
+  align-items: end;
+}
+
+@media (max-width: 600px) {
+  .ai-quota-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ai-quota-save-col {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ai-usage-row {
+  display: grid;
+  gap: 5px;
+}
+
+.ai-usage-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ai-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.ai-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--signal);
+  transition: width 200ms ease;
+}
+
+.ai-progress-fill.is-warn {
+  background: var(--danger, var(--signal));
+}
+
+.ai-detected-box {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.ai-imported-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+
+.ai-token-once-banner {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--safe) 42%, var(--line));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--safe) 10%, var(--panel));
+  font-size: 12px;
+}
+
+.ai-modal-footer-note {
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── 新设备请求 AI 工具分享时的授权选择卡 ── */
+
+.ai-consent-card {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+
+.ai-consent-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ai-consent-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.ai-consent-tool-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ai-consent-quota-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ai-consent-quota-row input {
+  width: 140px;
+}
+
+/* ── 卡片内未启用设备折叠区与紧凑设备 ID 标识 ── */
+
+.ai-card-disabled-section {
+  display: grid;
+  gap: 6px;
+}
+
+.ai-disabled-devices-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-self: start;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ai-disabled-devices-toggle:hover {
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+.ai-device-id-tag {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── 顶部核心版本与总开关同行布局、全局 Token 展开管理区及 Orca 令牌选择器 ── */
+
+.ai-summary-control-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ai-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ai-global-tokens-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 8px;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.ai-global-tokens-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ai-global-token-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ai-global-token-form input {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.ai-global-token-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.ai-global-token-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+
+.ai-global-token-meta,
+.ai-global-token-actions,
+.ai-orca-token-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+/* ── 纯图标紧凑控件与虚线分隔内外网链接组（防止长链接撑破窄屏容器） ── */
+
+.ai-link-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.ai-link-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.ai-link-row:hover {
+  background: color-mix(in srgb, var(--signal) 8%, var(--panel));
+}
+
+.ai-link-row + .ai-link-row {
+  border-top: 1px dashed var(--line);
+}
+
+.ai-link-row .ai-badge-pill {
+  flex: none;
+}
+
+.ai-link-row code {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+/* 显式压过 styles.css 的 .outline { padding: 0 16px }，否则 32px 左右内边距会在 28px 宽度内把 SVG 图标挤压为空白。 */
+button.ai-icon-action-btn,
+.outline.ai-icon-action-btn,
+.danger-button.ai-icon-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  gap: 0;
+  line-height: 1;
+}
+
+button.ai-icon-action-btn svg {
+  display: block;
+  flex: none;
+}
+
+.ai-icon-pill {
+  padding: 3px 6px;
+}

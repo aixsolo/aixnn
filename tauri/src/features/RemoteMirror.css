@@ -1,0 +1,461 @@
+.remote-cast {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.remote-cast-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.remote-cast-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.remote-cast-header .hint {
+  margin: 0;
+  max-width: 680px;
+}
+
+.remote-cast-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remote-cast .btn,
+.incoming-mirror .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-sm, 8px);
+}
+
+.remote-cast .cast-compact-btn,
+.incoming-mirror .cast-compact-btn {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.cast-status-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+}
+
+.cast-stage-card,
+.cast-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 12px);
+  background: var(--panel);
+  padding: 14px;
+}
+
+.cast-card h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.cast-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cast-stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.cast-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--hover-bg);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.cast-stage-viewport {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #090d16;
+  border-radius: var(--radius-sm, 8px);
+  padding: 8px;
+  max-height: 62vh;
+  overflow: hidden;
+}
+
+.cast-stage-viewport img {
+  display: block;
+  max-width: 100%;
+  max-height: 58vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.cast-pairing-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.cast-qr-wrap {
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  line-height: 0;
+}
+
+.cast-pairing-info {
+  flex: 1;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cast-kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.cast-kv > span {
+  color: var(--muted);
+}
+
+.cast-pin {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--hover-bg);
+}
+
+.cast-url-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 多物理网卡场景下的局域网 IP 切换器：紧凑横向胶囊按钮，遵循主题语义 Token。 */
+.cast-ip-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cast-ip-switcher .btn.is-active {
+  border-color: var(--accent, #2563eb);
+  color: var(--accent, #2563eb);
+  background: color-mix(in srgb, var(--accent, #2563eb) 10%, transparent);
+}
+
+.cast-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--hover-bg);
+}
+
+.cast-engine-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cast-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.cast-pill.is-ready {
+  color: var(--palette-19, #16a34a);
+  border-color: color-mix(in srgb, var(--palette-4, #22c55e) 40%, var(--line));
+}
+
+.cast-device-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cast-device-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid var(--line);
+}
+
+.cast-device-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cast-device-row strong {
+  font-size: 13px;
+}
+
+.cast-device-row small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.incoming-mirror {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  width: min(460px, calc(100vw - 40px));
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 12px);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--floating-shadow, 0 12px 32px rgba(0, 0, 0, 0.28));
+  padding: 12px;
+}
+
+.incoming-mirror header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.incoming-mirror-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.incoming-mirror-title small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.incoming-mirror-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.incoming-mirror-stage img {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  height: auto;
+  object-fit: contain;
+  background: #090d16;
+  border-radius: 8px;
+}
+
+/* 外部 FFmpeg 缺失提示卡片：使用主题语义 Token 兼容亮/暗色模式，突出提示与下载入口。 */
+.cast-ffmpeg-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid color-mix(in srgb, #f59e0b 45%, var(--line));
+  background: color-mix(in srgb, #f59e0b 10%, var(--panel));
+  text-align: left;
+}
+
+.cast-ffmpeg-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.cast-ffmpeg-notice p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cast-ffmpeg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.incoming-mirror-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.incoming-mirror-guide {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.incoming-mirror-guide p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 独立无线投屏窗口（有画面）：无菜单、无边距、纯黑背景满幅等比呈现手机屏幕 */
+.remote-cast-pure {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  gap: 0;
+}
+
+.cast-pure-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cast-pure-overlay {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.remote-cast-pure:hover .cast-pure-overlay,
+.remote-cast-pure:focus-within .cast-pure-overlay {
+  opacity: 1;
+}
+
+/* 独立无线投屏窗口（等待配对）：居中紧凑二维码卡片，无多余菜单栏 */
+.remote-cast-waiting {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.cast-waiting-card {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.cast-waiting-meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cast-waiting-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.cast-waiting-pin > span {
+  color: var(--muted);
+}
+
+.cast-waiting-devices {
+  width: 100%;
+  text-align: left;
+}

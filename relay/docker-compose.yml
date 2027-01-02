@@ -1,0 +1,43 @@
+name: aixnn-opaque-relay
+
+services:
+  aixnn-opaque-relay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        bridge: ../backend/src
+        host: ../headless-node/src
+      args:
+        CARGO_BUILD_JOBS: "${CARGO_BUILD_JOBS:-1}"
+    image: aixnn-opaque-relay:latest
+    container_name: aixnn-opaque-relay
+    env_file:
+      - path: ./.env
+        required: true
+    environment:
+      AIXNN_OPAQUE_RELAY_BIND: "0.0.0.0:19443"
+      AIXNN_OPAQUE_RELAY_WS_BIND: "0.0.0.0:18082"
+      AIXNN_OPAQUE_RELAY_WS_MAX_PER_SOURCE: "256"
+      AIXNN_SSH_GATEWAY_BIND: "${AIXNN_SSH_GATEWAY_BIND:-0.0.0.0:2222}"
+      AIXNN_CONTROL_PLANE_URL: "${AIXNN_CONTROL_PLANE_URL:-}"
+      AIXNN_RELAY_KEY_REF: "${AIXNN_RELAY_KEY_REF:-}"
+      AIXNN_RELAY_NODE_ID: "${AIXNN_RELAY_NODE_ID:-}"
+      AIXNN_SSH_GATEWAY_HOST_KEY_SEED: "${AIXNN_SSH_GATEWAY_HOST_KEY_SEED:-}"
+      AIXNN_WEBSSH_ALLOWED_DOMAIN: "${AIXNN_WEBSSH_ALLOWED_DOMAIN:-aixnn.com}"
+      AIXNN_RELAY_STATE_DIR: "/var/lib/aixnn-relay"
+    volumes:
+      - relay_state:/var/lib/aixnn-relay
+    ports:
+      - "0.0.0.0:${AIXNN_OPAQUE_RELAY_UDP_PORT:-19443}:19443/udp"
+      - "0.0.0.0:${AIXNN_SSH_GATEWAY_PORT:-2222}:2222/tcp"
+    networks:
+      - shared_app
+    restart: unless-stopped
+
+volumes:
+  relay_state:
+
+networks:
+  shared_app:
+    external: true

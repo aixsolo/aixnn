@@ -1,0 +1,129 @@
+# Local environment configuration may contain deployment credentials.
+.env
+backend/.env
+# Keep local environment copies (including Finder/IDE-renamed variants) out
+# of source control; these files may contain deployment credentials.
+backend/.env*
+# Locally staged encrypted updater signing material; never commit it.
+deploy/updater-key
+deploy/updater-key.pub
+deploy/updater-key-password
+
+# Local Claude/OMC session state is machine-generated and can contain prompts.
+.claude/
+.omc/
+**/.omc/
+
+# Root npm lockfile is accidental; the npm project lives in tauri/.
+/package-lock.json
+
+# Build and operating-system artifacts.
+backend/target/
+# Cargo build caches for aixnn-node and cross-arch aixnn-cli builds.
+headless-node/target/
+headless-node/target-*/
+tauri/node_modules/
+tauri/dist/
+site/node_modules/
+site/dist/
+# Release binaries are published separately.
+tauri/src-tauri/target/
+# Local ARM64 cross-build cache, stored beside (not inside) Cargo's default target directory.
+tauri/src-tauri/target-arm64-local/
+tauri/src-tauri/target-windows-local/
+staging/
+tauri/src-tauri/gen/
+.DS_Store
+__pycache__/
+*.pyc
+# Python packaging artifacts for the standalone local-agent client.
+/clients/local-agent/*.egg-info/
+/clients/local-agent/build/
+
+# Private release/deployment workspace. Keep these out of new public clones.
+# Existing tracked files in these directories require an intentional index cleanup
+# before publishing; .gitignore alone does not remove them from Git history.
+/deploy/
+/packaging/*
+!/packaging/linux/
+/packaging/linux/*
+!/packaging/linux/aixnn.desktop.hbs
+!/packaging/linux/com.aixnn.usb.policy
+/scripts/
+/api/
+!/packaging/prepare-macos-libusb.py
+!/packaging/prepare-linux-usb-bundle.py
+/docs/
+/staging/
+
+# Generated website bundles and local dependency installs.
+/site/node_modules/
+/site/dist/
+/site/.vite/
+/site/.cache/
+
+# Local test/tool caches.
+.pytest_cache/
+.ruff_cache/
+.cache/
+*.log
+*.tmp
+*.swp
+.DS_Store
+
+# Private planning, campaign originals, deployment and generated files
+/.orca/
+/output/
+*.md
+!/README.md
+!/README.zh-CN.md
+!/SECURITY.md
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/release.yml
+/assets/*
+!/assets/device-tools.png
+!/assets/aixnn-cover.jpg
+!/assets/settings.png
+/deploy.sh
+/release.sh
+/docker-compose.yml
+/backend/deploy/
+/backend/scripts/
+/relay/nginx-relay.conf.example
+/site/public/releases/
+/tauri/src-tauri/icons/*-source.png
+/tauri/src-tauri/icons/*-cutout.png
+/tauri/src-tauri/icons/icon.ppm
+/tauri/src/assets/illustrations/*.png
+**/target-*/
+**/target/
+**/node_modules/
+**/dist/
+.env*
+*.env
+*.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+*.jks
+*.keystore
+*.mobileprovision
+*.sqlite*
+*.db
+*.dump
+*.bak
+*.zip
+*.tar.gz
+*.mp4
+*.wav
+.ssh/
+
+# Only reviewed configuration examples and architecture guides are public.
+!/.env.example
+!/backend/.env.example
+!/relay/.env.example
+!/ARCHITECTURE.md
+!/ARCHITECTURE.zh-CN.md

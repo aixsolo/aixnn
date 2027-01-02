@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aixnn.com/releases/release-manifest.schema.json",
+  "title": "Aixnn desktop release manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "channel", "generatedAt", "releases"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "channel": { "const": "stable" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "releases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/release" }
+    }
+  },
+  "$defs": {
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "platform",
+        "architecture",
+        "url",
+        "sizeBytes",
+        "sha256",
+        "updaterSignatureUrl",
+        "publishedAt",
+        "knownLimitations",
+        "codeSigning",
+        "notarization",
+        "status"
+      ],
+      "properties": {
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$" },
+        "platform": { "enum": ["macos", "windows", "linux"] },
+        "architecture": { "enum": ["x86_64", "aarch64"] },
+        "url": { "$ref": "#/$defs/aixnnDownloadUrl" },
+        "sizeBytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "updaterPayloadUrl": { "anyOf": [{ "$ref": "#/$defs/aixnnUpdaterPayloadUrl" }, { "type": "null" }] },
+        "updaterSignatureUrl": { "anyOf": [{ "$ref": "#/$defs/aixnnUpdaterSignatureUrl" }, { "type": "null" }] },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "knownLimitations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "maxItems": 30
+        },
+        "codeSigning": { "$ref": "#/$defs/verificationStatus" },
+        "notarization": { "$ref": "#/$defs/verificationStatus" },
+        "status": { "enum": ["published", "unpublished"] }
+      }
+    },
+    "verificationStatus": {
+      "enum": ["verified", "unverified", "unavailable"]
+    },
+    "aixnnDownloadUrl": {
+      "type": "string",
+      "pattern": "^https://aixnn\\.com/downloads/(?!updater/)[A-Za-z0-9._/-]+$"
+    },
+    "aixnnUpdaterPayloadUrl": {
+      "type": "string",
+      "pattern": "^https://aixnn\\.com/downloads/updater/(?:macos|windows|linux)/[A-Za-z0-9._-]+$"
+    },
+    "aixnnUpdaterSignatureUrl": {
+      "type": "string",
+      "pattern": "^https://aixnn\\.com/downloads/updater/(?:macos|windows|linux)/[A-Za-z0-9._-]+\\.sig$"
+    }
+  }
+}
